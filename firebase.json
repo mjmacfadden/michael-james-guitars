@@ -5,7 +5,16 @@
     "cleanUrls": false,
     "redirects": [
       { "source": "/fretboard-builder", "destination": "/fretboard-builder.html", "type": 301 },
-      { "source": "/fretboard-builder/", "destination": "/fretboard-builder.html", "type": 301 }
+      { "source": "/fretboard-builder/", "destination": "/fretboard-builder.html", "type": 301 },
+      { "source": "/body-builder", "destination": "/body-builder.html", "type": 301 },
+      { "source": "/songs", "destination": "/songs.html", "type": 301 },
+      { "source": "/courses", "destination": "/courses.html", "type": 301 },
+      { "source": "/learn.html", "destination": "/courses.html", "type": 301 },
+      { "source": "/chords", "destination": "/chords.html", "type": 301 },
+      { "source": "/tuner", "destination": "/tuner.html", "type": 301 },
+      { "source": "/looper", "destination": "/looper.html", "type": 301 },
+      { "source": "/shop", "destination": "/shop.html", "type": 301 },
+      { "source": "/parts", "destination": "/shop.html#parts", "type": 301 }
     ],
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "rewrites": [

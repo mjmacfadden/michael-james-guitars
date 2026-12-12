@@ -7,9 +7,20 @@ const dest=path.join(root,'public');
 await rm(dest,{recursive:true,force:true});
 await mkdir(dest,{recursive:true});
 const names=(await readdir(root)).filter(n=>n.endsWith('.html'));
-// fretboard-builder/: the builder page's scripts + vendored engine; docs, tests and the standalone page stay out of Hosting.
-const skip=src=>{const b=path.basename(src);return b.startsWith('.')||b.endsWith('.md')||(src.includes(`${path.sep}fretboard-builder${path.sep}engine`)&&(b==='test.js'||b==='index.html'));};
-for(const name of [...names,'robots.txt','assets','css','js','data','fretboard-builder']) {
- await cp(path.join(root,name),path.join(dest,name),{recursive:true,filter:src=>!skip(src)});
+// fretboard-builder/: the builder pages' scripts + vendored engine; docs, tests and standalone pages stay out of Hosting.
+const skip=src=>{
+  const b=path.basename(src);
+  return b.startsWith('.')||b.endsWith('.md')||(
+    src.includes(`${path.sep}fretboard-builder${path.sep}engine`) &&
+    (b==='test.js'||b==='body-test.js'||b==='index.html'||b==='body-builder.html')
+  );
+};
+const extras=[
+  'robots.txt','assets','css','js','data','fretboard-builder',
+  'songs','img','songsData.js','cbgTabViewer.js','metronome.js',
+  'tuner.js','tuner-manifest.json','tuner-sw.js'
+];
+for(const name of [...names,...extras]) {
+  await cp(path.join(root,name),path.join(dest,name),{recursive:true,filter:src=>!skip(src)});
 }
 console.log('Static staging complete; no deployment performed.');

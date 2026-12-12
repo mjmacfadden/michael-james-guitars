@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TEPP3727T"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-9TEPP3727T');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c1116">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Other meta tags and title -->
+    <meta property="og:image" content="img/cbglessons.png">
+    <meta property="og:description" content="Your favorite cigar box guitar lessons in one spot.">
+    <title>CBG Courses — Michael James Guitars</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <!-- Theme init -->
+    <script src="js/theme.js"></script>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/play.css">
+    <link rel="stylesheet" href="css/cart-drawer.css">
+</head>
+<body>
+<header class="mjg-header no-print"><div class="wrap">
+  <a class="mjg-brand" href="index.html"><span class="brand-mark"><i class="bi bi-music-note-beamed" aria-hidden="true"></i></span>MICHAEL JAMES <span>GUITARS</span></a>
+  <nav id="site-nav" class="mjg-nav"><div class="nav-inner">
+    <a href="songs.html">Songs</a>
+    <a href="courses.html" aria-current="page">Courses</a>
+    <a href="chords.html">Chords</a>
+    <span class="mjg-nav-divider" aria-hidden="true"></span>
+    <a href="fretboard-builder.html">Fretboard Builder</a>
+    <a href="body-builder.html">Body Builder</a>
+    <span class="mjg-nav-divider" aria-hidden="true"></span>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+  </div></nav>
+  <div class="header-controls">
+    <button type="button" class="nav-icon-btn" data-theme-toggle aria-label="Toggle dark mode"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i></button>
+    <button type="button" class="cart-btn" aria-label="Open cart" aria-controls="cart-drawer"><i class="bi bi-cart3" aria-hidden="true"></i><span class="cart-count" data-n="0"></span></button>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+  </div>
+</div></header>
+<div class="play-tools-bar no-print"><div class="wrap">
+  <span class="play-tools-label">Structured Cigar Box Guitar Courses</span>
+  <div class="play-tools-actions">
+    <button type="button" class="play-tool-btn" data-open-tuner><i class="bi bi-soundwave" aria-hidden="true"></i>Tuner</button>
+    <button type="button" class="play-tool-btn" data-open-metronome><i class="bi bi-stopwatch" aria-hidden="true"></i>Beat</button>
+    <a href="looper.html" class="play-tool-btn" style="text-decoration:none"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>Looper</a>
+    <button type="button" class="play-tool-btn" id="learnShareButton" title="Share current lesson" aria-label="Share current lesson"><i class="bi bi-share" aria-hidden="true"></i>Share</button>
+    <button type="button" class="play-tool-btn" data-bs-toggle="modal" data-bs-target="#exampleModal" title="About Lessons" aria-label="About Lessons"><i class="bi bi-question-circle" aria-hidden="true"></i>About</button>
+  </div>
+</div></div>
+    <div class="container mt-5">
+        <div class="row">
+
+            <!-- Two-thirds column -->
+            <div class="col-md-8">
+                <div class="p-3">
+                    <div class="embed-responsive embed-responsive-16by9 mb-4 d-flex align-items-center" id="videoPlayer">
+                        <!-- YouTube video player will be inserted here
+                        <iframe width="100%" height="482" src="https://www.youtube.com/embed/ps9cBeZ43r8?si=QkDxXsxbCtRQk6QI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        -->
+                        <img src="img/play-mobile.png" class="ad-mobile align-middle d-block d-md-none mx-auto" alt="Reach cigar box guitar enthusiasts directly by advertising on our premier lessons website! Capture the attention of visitors as soon as they land on our site with a prominent, year-long ad display for only $100!  Interested? Email Mike Macfadden at: mikemacfadden@gmail.com">
+                        <img src="img/play.png" class="d-none d-md-block ad align-middle" alt="Reach cigar box guitar enthusiasts directly by advertising on our premier lessons website! Capture the attention of visitors as soon as they land on our site with a prominent, year-long ad display for only $100!  Interested? Email Mike Macfadden at: mikemacfadden@gmail.com">
+                        
+                    </div>
+                    <div id="videoData"></div>
+                </div>
+            </div>
+            <!-- One-third column -->
+            <div class="col-md-4">
+                <div class="p-3">
+                    <div class="d-flex align-items-center justify-content-between mb-1">
+                        <h5 id="course" class="mb-0">YouTube Video Titles</h5>
+                        <span class="small text-muted fw-semibold" id="activeCourseProgressText"></span>
+                    </div>
+                    <div class="progress course-progress-bar mb-3">
+                        <div class="progress-bar bg-success" id="activeCourseProgressBar" role="progressbar" style="width: 0%"></div>
+                    </div>
+                    <ul class="list-group" id="videoList"></ul>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    <div class="course-list py-5 mt-5">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col">
+                    <div class="p-3">
+                        <h2>Courses</h2>
+                        <ul id="courses"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Bootstrap Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="exampleModalLabel">Welcome to CBGLessons</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                        <p>Discover the soulful world of cigar box guitars (CBGs) and explore a curated selection of lessons designed to inspire and empower musicians of all levels.</p>
+                        <p>Whether you're a seasoned guitarist or just starting out, our collection of CBG lessons offers something special for everyone.</p>
+                        <h4>What Makes Us Unique?</h4>
+                        <ul>
+                            <li>Learn from renowned artists who specialize in cigar box guitars, each bringing their own style and expertise to the table.</li>
+                            <li>Dive into carefully curated lessons that cover a range of genres, techniques, and playing styles, ensuring a rich and engaging learning experience.</li>
+                            <li>Join a vibrant community of CBG enthusiasts and share your musical journey with fellow learners from around the world.</li>
+                        </ul>
+                        <p>Whether you're here to master new skills or simply enjoy the raw, authentic sound of CBGs, we're thrilled to have you join us.</p>
+                        <p>Let the music begin!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <!-- Add additional buttons or actions here -->
+                </div>
+            </div>
+        </div>
+    </div>
+<footer class="mjg-footer no-print"><div class="wrap">
+  <div>&copy; <span id="year"></span> Michael James Guitars &middot; Play, Build &amp; Shop Cigar Box Guitars</div>
+  <div class="mjg-footer-links">
+    <a href="songs.html">Songs</a>
+    <a href="looper.html">Looper</a>
+    <a href="fretboard-builder.html">Fretboard Builder</a>
+    <a href="body-builder.html">Body Builder</a>
+    <a href="shop.html">Shop</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div></footer>
+
+
+    <!-- Bootstrap JS (required for some Bootstrap features) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="js/courses.js"></script>
+    <script src="tuner.js"></script>
+    <script src="metronome.js"></script>
+    <script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Body Builder | Michael James Guitars</title>
+<meta name="description" content="Design a one-piece 3D-printable guitar body for 3- and 4-string necks with laser-cut soundboard templates. Free, runs in your browser.">
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="fretboard-builder/builder.css">
+</head>
+<body class="fb-page">
+<header class="mjg-header"><div class="wrap">
+  <a class="mjg-brand" href="index.html"><span class="brand-mark"><i class="bi bi-music-note-beamed" aria-hidden="true"></i></span>MICHAEL JAMES <span>GUITARS</span></a>
+  <nav id="site-nav" class="mjg-nav"><div class="nav-inner">
+    <a href="songs.html">Songs</a>
+    <a href="courses.html">Courses</a>
+    <a href="chords.html">Chords</a>
+    <a href="looper.html">Looper</a>
+    <span class="mjg-nav-divider" aria-hidden="true"></span>
+    <a href="fretboard-builder.html">Fretboard Builder</a>
+    <a href="body-builder.html" aria-current="page">Body Builder</a>
+    <span class="mjg-nav-divider" aria-hidden="true"></span>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+  </div></nav>
+  <div class="header-controls">
+    <button type="button" class="nav-icon-btn" data-theme-toggle aria-label="Toggle dark mode"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i></button>
+    <button type="button" class="cart-btn" aria-label="Open cart" aria-controls="cart-drawer"><i class="bi bi-cart3" aria-hidden="true"></i><span class="cart-count" data-n="0"></span></button>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+  </div>
+</div></header>
+<main class="wrap">
+<section class="fb-intro">
+  <h1>Body Builder</h1>
+  <p>Design a small guitar body for 3- and 4-string necks, printed as <strong>one piece</strong>: a rim and solid back floor, printed floor down with no supports. A <strong>plywood</strong> top drops into the rim and glues onto the internal shelf, with laser-cuttable SVG / DXF / PDF soundboard templates included.</p>
+  <p class="fb-sub">Free to use. Everything runs in your browser: preview in 3D, inspect the soundboard layout, and download your STL &amp; cut files.</p>
+  <div class="builder-switcher" role="navigation" aria-label="Builder tools">
+    <a href="fretboard-builder.html">Fretboard Builder</a>
+    <a href="body-builder.html" class="active">Body Builder</a>
+  </div>
+</section>
+
+<div class="bb-builder">
+
+  <section class="panel controls">
+    <h2>Your body</h2>
+
+    <label>
+      Body style
+      <select id="style">
+        <option value="parlor" selected>Parlor — 12.5″ × 9.5″</option>
+        <option value="small-dread">Small dreadnought style — 12.75″ × 10″</option>
+        <option value="round">Round — 11.5″ circle</option>
+        <option value="cigar-box">Cigar-box style — 12″ × 7″</option>
+        <option value="license-plate">License plate (fits a real 12 x 6 in plate) — the plate drops into the top, 2.5″ deep, 311.8 × 159.4 mm outside</option>
+        <option value="t-style">T-Style — single cutaway traced from a drawing, 12.9″ × 10.52″ × 1.85″ (kept true size; pocket open on the cutaway side)</option>
+      </select>
+    </label>
+
+    <label>
+      Body length <span class="hint">(scaled down to fit the bed if needed; license plate: the plate's size, the body is 0.5 mm clearance + the wall bigger all round)</span>
+      <span class="row"><input type="number" id="lengthIn" value="12.5" min="7" max="16" step="0.05"><span class="unit">in</span></span>
+    </label>
+
+    <div id="bouts-rows">
+      <label>
+        Lower bout width
+        <span class="row"><input type="number" id="lowerWidthIn" value="9.5" min="4" max="13" step="0.05"><span class="unit">in</span></span>
+      </label>
+      <label>
+        Waist width
+        <span class="row"><input type="number" id="waistWidthIn" value="6.25" min="3" max="13" step="0.05"><span class="unit">in</span></span>
+      </label>
+      <label>
+        Upper bout width
+        <span class="row"><input type="number" id="upperWidthIn" value="7" min="3.5" max="13" step="0.05"><span class="unit">in</span></span>
+      </label>
+    </div>
+
+    <div id="box-rows" hidden>
+      <label>
+        Width
+        <span class="row"><input type="number" id="widthIn" value="7" min="3.5" max="13" step="0.05"><span class="unit">in</span></span>
+      </label>
+      <label id="corner-row">
+        Corner radius
+        <span class="row"><input type="number" id="cornerRadiusIn" value="0.5" min="0.05" max="3" step="0.05"><span class="unit">in</span></span>
+      </label>
+    </div>
+
+    <label class="check" id="lefty-row" hidden>
+      <input type="checkbox" id="leftHanded">
+      Left-handed <span class="hint">(cutaway on the other side)</span>
+    </label>
+
+    <label>
+      Body depth <span class="hint">(back face to rim edge)</span>
+      <span class="row"><input type="number" id="depthIn" value="2" min="1.5" max="4.5" step="0.05"><span class="unit">in</span></span>
+    </label>
+
+    <label>
+      Neck screws
+      <select id="neckScrewMode">
+        <option value="plate">Back plate on the back face (long screws)</option>
+        <option value="wells" selected>Counterbored wells for screw heads</option>
+      </select>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="neckBlockRibs" checked>
+      Neck block ribs <span class="hint">(one brace across the body at the neck block, ladder-brace profile, the pocket cutting through it)</span>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="ladderBraces" checked>
+      Ladder braces <span class="hint">(across the inside of the back floor)</span>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="screwTop" checked>
+      Screw-on top <span class="hint">(removable: screw tabs round the rim instead of glue)</span>
+    </label>
+
+    <label id="screw-size-row" hidden>
+      Top screws <span class="hint">(coarse-thread wood / plastic screws, no inserts)</span>
+      <select id="topScrewSize">
+        <option value="#4" selected>#4 (start here)</option>
+        <option value="#6">#6 (re-drilled after #4 wears)</option>
+        <option value="#8">#8 (re-drilled after #6 wears)</option>
+      </select>
+    </label>
+
+    <label id="plate-screw-row" hidden>
+      Plate screws <span class="hint">(Standard US plate pattern: 7 in x 4.75 in, 1/4 in screws: the license plate is the top, so four 20 mm tabs sit exactly under its holes)</span>
+      <select id="plateScrew">
+        <option value="tap" selected>1/4-14 plate screws straight into the plastic (5.2 mm pilot)</option>
+        <option value="insert">M6 heat-set inserts (8.0 mm hole) + M6 screws</option>
+      </select>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="accessPanel">
+      Back access panel <span class="hint">(opening in the back with a flush cover plate)</span>
+    </label>
+
+    <label>
+      Strap-button boss
+      <select id="strapBoss">
+        <option value="off" selected>Off</option>
+        <option value="tail">Tail end (end pin, centreline)</option>
+        <option value="side">Upper shoulder (near neck / Telecaster bout)</option>
+        <option value="both">Both (tail + upper shoulder)</option>
+      </select>
+      <span class="hint">(solid inner pad with rounded corners, flush with the glue shelf, and a 3.81 mm blind pilot hole through the rim; no bump on the outside)</span>
+    </label>
+    <label id="strap-side-row" hidden>
+      Side boss on
+      <select id="strapSide">
+        <option value="bass" selected>Bass side (top edge when played)</option>
+        <option value="treble">Treble side (cutaway / lower edge)</option>
+      </select>
+    </label>
+
+    <label>
+      Back inlay (2nd color)
+      <select id="backInlay">
+        <option value="off" selected>Off</option>
+        <option value="logo">Michael James signature</option>
+        <option value="bolt">Lightning bolt (centred)</option>
+        <option value="both">Both (lightning bolt + Michael James)</option>
+      </select>
+      <span class="hint">(flush multi-color inlay recessed into the back face; downloads as one multi-part .3MF ready for Bambu Studio)</span>
+    </label>
+    <div id="back-inlay-rows" hidden>
+      <label>Inlay depth <span class="hint">(from the back face; 0.6 mm = 3 layers at 0.2 mm)</span>
+        <span class="row"><input type="number" id="backInlayDepthMm" value="0.6" min="0.2" max="2" step="0.2"><span class="unit">mm</span></span></label>
+      <label>Inlay size <span class="hint">(width for signature, length for bolt; 0 = auto-fit)</span>
+        <span class="row"><input type="number" id="backInlaySizeMm" value="0" min="0" max="260" step="5"><span class="unit">mm</span></span></label>
+      <label>Position along back <span class="hint">(0 = auto-centred)</span>
+        <span class="row"><input type="number" id="backInlayYPct" value="0" min="0" max="90" step="1"><span class="unit">% from tail</span></span></label>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" id="topBinding">
+      Top rim binding (2nd color) <span class="hint">(splits the top edge of the rim wall into its own part in the .3MF so you can print guitar-style binding in a second color)</span>
+    </label>
+    <label id="binding-rows" hidden>
+      Binding height <span class="hint">(down from the top rim edge; 0 = auto: full rim above the shelf on ply tops = 1 filament swap, or 4 mm on thin plates)</span>
+      <span class="row"><input type="number" id="bindingHeightMm" value="0" min="0" max="15" step="0.5"><span class="unit">mm</span></span>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="tailpiece">
+      Tailpiece <span class="hint">(a 2.25 in section of the tail wall rises 1/4 in above the rim; strings go straight through plain round holes on the nut spacing; a strap-button pilot sits in the tail wall, below the soundboard, with a small inner pad for strength. Off by default, so existing prints stay the same)</span>
+    </label>
+    <label id="tailpiece-rows" hidden>
+      Strings
+      <select id="tailpieceStrings">
+        <option value="3" selected>3 (default)</option>
+        <option value="4">4</option>
+      </select>
+      <span class="hint">(hole spacing matches the 1.5″ nut exactly: on 3 strings the outer holes are ½″ each side of the centre; on 4 they are even across the same nut margins. Parallel, not fanned)</span>
+    </label>
+
+    <h3>Soundboard (the laser-cut top)</h3>
+    <label>
+      Sound hole
+      <select id="soundHole">
+        <option value="none">None</option>
+        <option value="round" selected>Round</option>
+        <option value="starburst">Starburst cluster</option>
+        <option value="ports">Small ports</option>
+        <option value="rosette">Filigree rosette</option>
+        <option value="graduated">Graduated holes</option>
+        <option value="f-slim">Slim F-hole</option>
+        <option value="bolt">Lightning bolt</option>
+        <option value="perforated">Perforated gradient</option>
+      </select>
+    </label>
+    <div id="hole-rows">
+      <label>Size <span class="hint">(diameter or length; blank = automatic for the body)</span>
+        <span class="row"><input type="number" id="holeSizeMm" value="" min="5" max="200" step="1" placeholder="auto"><span class="unit">mm</span></span></label>
+      <label>Across <span class="hint">(centre, mm from the centreline, − = bass side; blank = auto)</span>
+        <span class="row"><input type="number" id="holeXMm" value="" min="-150" max="150" step="1" placeholder="auto"><span class="unit">mm</span></span></label>
+      <label>Along <span class="hint">(centre, % of the length from the tail; blank = auto)</span>
+        <span class="row"><input type="number" id="holeYPct" value="" min="3" max="97" step="1" placeholder="auto"><span class="unit">%</span></span></label>
+      <label id="count-row">Count <span class="hint">(ports, rays, petals, or graduated holes (3); blank = auto)</span>
+        <span class="row"><input type="number" id="holeCount" value="" min="1" max="24" step="1" placeholder="auto"></span></label>
+      <label id="grad-rows" hidden>Side <span class="hint">(graduated holes: which side of the centreline; “Across” is then the distance from it)</span>
+        <select id="holeSide"><option value="bass" selected>Bass side</option><option value="treble">Treble side</option></select></label>
+      <label id="mirror-row" hidden><span class="row"><input type="checkbox" id="holeMirror"> Mirror <span class="hint">(slim F-hole / lightning bolt: flip left-right; Size = the shape's length, blank = true size for the 12.9″ drawing scaled with the body; Angle turns it; Across / Along move its centre; blank = where it sits on the drawing)</span></span></label>
+      <label id="shrink-row" hidden>Shrink ratio <span class="hint">(each hole this fraction of the one before, towards the bridge; blank = 0.69, e.g. 1.3″ → 0.9″ → 0.6″)</span>
+        <span class="row"><input type="number" id="holeShrink" value="" min="0.3" max="1" step="0.01" placeholder="0.69"></span></label>
+      <div id="perf-rows" hidden>
+        <label>Grid <span class="hint">(hex = staggered rows, tighter; square = rows and columns; Spacing = the grid pitch, blank = 6.2 mm; Size = the largest hole, blank = 4.2 mm)</span>
+          <select id="holeGrid"><option value="hex" selected>Hex (staggered)</option><option value="square">Square</option></select></label>
+        <label>Region <span class="hint">(the upper bouts: the part of the soundboard above the waist; the patch is the glue land inset by the margin, clear of the neck notch, the screws, the pickups and the other sound holes)</span>
+          <select id="holeRegion"><option value="both" selected>Both upper bouts</option><option value="bass">Bass upper bout</option><option value="treble">Treble upper bout</option><option value="custom">Custom patch</option></select></label>
+        <div id="perf-custom" hidden>
+          <label>Patch width <span class="hint">(custom: across; Across / Along above set its centre; blank = 70 mm)</span>
+            <span class="row"><input type="number" id="holePatchWidthMm" value="" min="10" max="300" step="1" placeholder="70"><span class="unit">mm</span></span></label>
+          <label>Patch length <span class="hint">(custom: along; blank = 90 mm)</span>
+            <span class="row"><input type="number" id="holePatchLengthMm" value="" min="10" max="400" step="1" placeholder="90"><span class="unit">mm</span></span></label>
+        </div>
+        <label>Smallest hole <span class="hint">(the edge of each patch; blank = 1.2 mm)</span>
+          <span class="row"><input type="number" id="holeMinMm" value="" min="0.5" max="20" step="0.1" placeholder="1.2"><span class="unit">mm</span></span></label>
+        <label>Falloff <span class="hint">(1 = linear from the middle of the patch to its edge; above 1 = a sharp peak, holes shrink quickly; below 1 = holes stay big nearly to the edge; blank = 1)</span>
+          <span class="row"><input type="number" id="holeFalloff" value="" min="0.2" max="5" step="0.1" placeholder="1"></span></label>
+        <label>Drop holes below <span class="hint">(laser-safe minimum diameter, smaller holes are left out; blank = 1.0 mm for ⅛″ ply, a third of the thickness for thicker tops)</span>
+          <span class="row"><input type="number" id="holeMinHoleMm" value="" min="0.3" max="10" step="0.1" placeholder="1.0"><span class="unit">mm</span></span></label>
+        <label>Least wood between holes <span class="hint">(blank = 1.6 mm; caps the largest hole to spacing − this)</span>
+          <span class="row"><input type="number" id="holeMinWebMm" value="" min="0.5" max="10" step="0.1" placeholder="1.6"><span class="unit">mm</span></span></label>
+        <label>Patch margin <span class="hint">(inside the glue land; blank = 2 mm)</span>
+          <span class="row"><input type="number" id="holePatchMarginMm" value="" min="0.5" max="30" step="0.5" placeholder="2"><span class="unit">mm</span></span></label>
+      </div>
+      <label id="spacing-row">Spacing <span class="hint">(between the ports; for graduated holes the gap between the edges; blank = auto)</span>
+        <span class="row"><input type="number" id="holeSpacingMm" value="" min="5" max="250" step="1" placeholder="auto"><span class="unit">mm</span></span></label>
+      <label>Angle <span class="hint">(tilt; blank = auto)</span>
+        <span class="row"><input type="number" id="holeAngleDeg" value="" min="-180" max="180" step="1" placeholder="auto"><span class="unit">°</span></span></label>
+    </div>
+    <label>
+      Pickup cutouts
+      <select id="pickup">
+        <option value="none" selected>None</option>
+        <option value="single">Single-coil style (85 × 19 mm)</option>
+        <option value="humbucker">Humbucker style (71 × 39 mm)</option>
+        <option value="mini">Mini-humbucker / lipstick style (68 × 28 mm)</option>
+        <option value="custom">Custom rectangle</option>
+      </select>
+    </label>
+    <div id="pickup-rows" hidden>
+      <label>Pickups <span class="hint">(1–3, side by side along the body)</span>
+        <span class="row"><input type="number" id="pickupCount" value="1" min="1" max="3" step="1"></span></label>
+      <label>Along <span class="hint">(centre of the group, % of the length from the tail; blank = auto)</span>
+        <span class="row"><input type="number" id="pickupYPct" value="" min="3" max="97" step="1" placeholder="auto"><span class="unit">%</span></span></label>
+      <label>Across <span class="hint">(mm from the centreline)</span>
+        <span class="row"><input type="number" id="pickupXMm" value="0" min="-150" max="150" step="1"><span class="unit">mm</span></span></label>
+      <label>Spacing <span class="hint">(centre to centre; blank = cutout width + 22 mm)</span>
+        <span class="row"><input type="number" id="pickupSpacingMm" value="" min="10" max="200" step="1" placeholder="auto"><span class="unit">mm</span></span></label>
+      <label>Slant <span class="hint">(degrees)</span>
+        <span class="row"><input type="number" id="pickupAngleDeg" value="0" min="-30" max="30" step="1"><span class="unit">°</span></span></label>
+      <div id="pickup-custom" hidden>
+        <label>Length <span class="hint">(across the strings)</span>
+          <span class="row"><input type="number" id="pickupLengthMm" value="70" min="10" max="200" step="0.5"><span class="unit">mm</span></span></label>
+        <label>Width <span class="hint">(along the strings)</span>
+          <span class="row"><input type="number" id="pickupWidthMm" value="30" min="8" max="100" step="0.5"><span class="unit">mm</span></span></label>
+        <label>Corner radius
+          <span class="row"><input type="number" id="pickupCornerMm" value="3" min="0" max="50" step="0.5"><span class="unit">mm</span></span></label>
+      </div>
+      <label class="check">
+        <input type="checkbox" id="pickupScrews">
+        Mounting-screw holes <span class="hint">(3 mm clearance, one past each end of each cutout)</span>
+      </label>
+    </div>
+    <label>String keyholes <span class="hint">(for a floating bridge: round hole + slot towards the neck that anchors each ball end; centred on the neck pocket, on the fretboard-nut string spacing)</span>
+      <select id="keyholes">
+        <option value="none" selected>None</option>
+        <option value="3">3 strings (½″ apart)</option>
+        <option value="4">4 strings (nut spacing)</option>
+      </select></label>
+    <div id="keyhole-rows" hidden>
+      <label>Keyholes from the tail <span class="hint">(round-hole centre to the tail edge of the top; blank = 1″)</span>
+        <span class="row"><input type="number" id="keyholeFromTailMm" value="" min="10" max="200" step="0.5" placeholder="25.4"><span class="unit">mm</span></span></label>
+    </div>
+    <label>Laser kerf <span class="hint">(cut width; CO₂ on ⅛″ ply ≈ 0.15–0.2; a 5 mm panel cuts a little wider: check it with the calibration square)</span>
+      <span class="row"><input type="number" id="kerfMm" value="0.18" min="0" max="0.6" step="0.01"><span class="unit">mm</span></span></label>
+    <label>Press fit <span class="hint">(interference per side at the rim; 0 = exact, − = clearance)</span>
+      <span class="row"><input type="number" id="pressFitMm" value="0.05" min="-0.5" max="0.5" step="0.01"><span class="unit">mm</span></span></label>
+    <label>Neck fit <span class="hint">(neck notch, per side; 0 = exactly the 1.5″ neck, − = snugger, + = looser)</span>
+      <span class="row"><input type="number" id="neckFitMm" value="0" min="-0.5" max="0.5" step="0.01"><span class="unit">mm</span></span></label>
+    <p class="tip">Tip: cut a test strip first — a short straight piece and a 20 mm hole — and measure them, then set the kerf so they come out true; nudge the press fit until the top pushes into the rim snugly by hand.</p>
+    <label class="check">
+      <input type="checkbox" id="sbCalibration" checked>
+      100 mm calibration square and size label <span class="hint">(own layer and colour)</span>
+    </label>
+    <label class="check" id="plate-row" hidden>
+      <input type="checkbox" id="plateMarks">
+      Plate bolt-hole marks <span class="hint">(the four standard slots, engraved, own layer)</span>
+    </label>
+
+    <label>
+      Printer / print bed
+      <select id="bedPreset">
+        <option value="h2c-right" selected>Bambu H2C, right nozzle: 305 × 320 mm (default)</option>
+        <option value="h2c-left">Bambu H2C, left nozzle: 325 × 320 mm</option>
+        <option value="h2c-both">Bambu H2C, both nozzles (shared area): 300 × 320 mm</option>
+        <option value="in129">12.9 in square (327.7 mm), the older setting</option>
+        <option value="custom">Custom size…</option>
+      </select>
+    </label>
+    <p class="hint" id="bed-note">H2C figures from Bambu Lab's spec page: one nozzle prints 325 × 320 × 320 mm on the left (305 × 320 × 325 mm on the right); both nozzles share 300 × 320 mm, and the full width of both is 330 × 320 mm. The body's long side always lies along the longer side of the bed (the printer's 320 mm front-to-back axis), whichever nozzle you pick.</p>
+    <div id="bed-custom" hidden>
+      <label>Bed, long side
+        <span class="row"><input type="number" id="bedLongMm" value="320" min="100" max="1000" step="1"><span class="unit">mm</span></span></label>
+      <label>Bed, short side
+        <span class="row"><input type="number" id="bedShortMm" value="305" min="100" max="1000" step="1"><span class="unit">mm</span></span></label>
+    </div>
+
+    <label>
+      Outline size
+      <select id="sizeMode">
+        <option value="fit" selected>Fit the bed (scale the outline down only as far as needed)</option>
+        <option value="full">100%: the drawing's own size (T-Style: 12.9 in long)</option>
+        <option value="custom">Custom %…</option>
+      </select>
+      <span class="hint">(a uniform scale of the outline only: the neck pocket, wall, shelf and holes stay true size)</span>
+    </label>
+    <div id="scale-row" hidden>
+      <label>Outline scale
+        <span class="row"><input type="number" id="scalePct" value="100" min="40" max="150" step="0.1"><span class="unit">%</span></span></label>
+    </div>
+
+    <details class="advanced">
+      <summary>Advanced</summary>
+
+      <h3>Shape</h3>
+      <div id="bout-pos-rows">
+        <label>Lower bout widest point <span class="hint">(fraction of length from the tail)</span>
+          <span class="row"><input type="number" id="lowerPos" value="0.30" min="0.1" max="0.6" step="0.01"></span></label>
+        <label>Waist position
+          <span class="row"><input type="number" id="waistPos" value="0.57" min="0.2" max="0.8" step="0.01"></span></label>
+        <label>Upper bout widest point
+          <span class="row"><input type="number" id="upperPos" value="0.80" min="0.4" max="0.9" step="0.01"></span></label>
+      </div>
+
+      <h3>Rim, floor and glue shelf</h3>
+      <label>Wall thickness <span class="hint">(2 mm minimum)</span>
+        <span class="row"><input type="number" id="wallMm" value="3" min="2" max="12" step="0.5"><span class="unit">mm</span></span></label>
+      <label>Back floor thickness
+        <span class="row"><input type="number" id="floorMm" value="3" min="2" max="10" step="0.5"><span class="unit">mm</span></span></label>
+      <label>Top thickness <span class="hint">(1/4″ underlayment is about 5–5.2 mm; measure yours. ⅛″ ply = 3.175 mm. License plate: the plate itself, 1.0 mm (0.040″ aluminium) by default)</span>
+        <span class="row"><input type="number" id="panelThicknessMm" value="5.2" min="0.5" max="8" step="0.025"><span class="unit">mm</span></span></label>
+      <label>Shelf allowance <span class="hint">(shelf drop = top thickness + this; 0 = top dead flush with the rim)</span>
+        <span class="row"><input type="number" id="shelfAllowanceMm" value="0.25" min="0" max="2" step="0.05"><span class="unit">mm</span></span></label>
+      <label>Shelf width <span class="hint">(reach in from the wall; the glue surface is this less the top fit)</span>
+        <span class="row"><input type="number" id="shelfWidthMm" value="7" min="3" max="20" step="0.5"><span class="unit">mm</span></span></label>
+      <label>Shelf edge <span class="hint">(straight edge under the glue surface, above the 45° taper)</span>
+        <span class="row"><input type="number" id="shelfLipMm" value="1.6" min="0.8" max="6" step="0.1"><span class="unit">mm</span></span></label>
+      <label>Top fit <span class="hint">(the ply top is cut this much inside the rim)</span>
+        <span class="row"><input type="number" id="topFitMm" value="0.3" min="0" max="1.5" step="0.05"><span class="unit">mm</span></span></label>
+
+      <h3>Neck pocket and block <span class="hint">(true size, never scaled)</span></h3>
+      <label>Pocket length
+        <span class="row"><input type="number" id="pocketLengthIn" value="2.75" min="1.5" max="4" step="0.05"><span class="unit">in</span></span></label>
+      <label>Pocket width
+        <span class="row"><input type="number" id="pocketWidthIn" value="1.5" min="1" max="2.5" step="0.0625"><span class="unit">in</span></span></label>
+      <label>Pocket depth <span class="hint">(floor below the top surface of the top)</span>
+        <span class="row"><input type="number" id="pocketDepthIn" value="0.9" min="0.4" max="1.5" step="0.05"><span class="unit">in</span></span></label>
+      <label>Pocket fit <span class="hint">(added to each side of the width)</span>
+        <span class="row"><input type="number" id="pocketFitMm" value="0.15" min="0" max="1" step="0.05"><span class="unit">mm</span></span></label>
+      <label>Pocket corners <span class="hint">(the two inner corners of the pocket, the neck block round it and the soundboard notch)</span>
+        <span class="row"><select id="pocketCorners"><option value="round" selected>¼″ radius (default)</option><option value="square">Square, 90°</option></select></span></label>
+      <label id="pocketopen-row" hidden><span class="row"><input type="checkbox" id="pocketOpen" checked> Open pocket on the cutaway side <span class="hint">(T-Style only: like a bolt-on electric, the pocket has no wall on the cutaway side for the last 45 mm / 1.8 in, as in the notch drawing; off = walled on both sides)</span></span></label>
+      <p class="tip">Square corners: the neck block keeps square outside corners too (it prints with no supports either way). A laser cannot cut a perfectly sharp inside corner: the soundboard notch comes out with about half a kerf (0.1 mm) of radius there, so a neck with truly square corners may need a light file or a touch of Neck fit.</p>
+      <h3>Ladder braces</h3>
+      <label>How many <span class="hint">(spread evenly from the tail to the neck block)</span>
+        <span class="row"><input type="number" id="braceCount" value="2" min="0" max="8" step="1"></span></label>
+      <label>Positions <span class="hint">(optional: centres as % of the length from the tail, e.g. 25, 45, 65)</span>
+        <span class="row"><input type="text" id="bracePositions" value="" placeholder="auto"></span></label>
+      <label>Brace width
+        <span class="row"><input type="number" id="braceWidthMm" value="7" min="3" max="15" step="0.5"><span class="unit">mm</span></span></label>
+      <label>Height at the centre <span class="hint">(parabolic profile, rounded top)</span>
+        <span class="row"><input type="number" id="braceHeightMm" value="12" min="3" max="40" step="0.5"><span class="unit">mm</span></span></label>
+      <label>Height at the ends
+        <span class="row"><input type="number" id="braceEndHeightMm" value="4.5" min="2" max="20" step="0.5"><span class="unit">mm</span></span></label>
+
+      <h3>Screw-on top</h3>
+      <label>Number of screws <span class="hint">(0 = automatic, 6–10 by body size)</span>
+        <span class="row"><input type="number" id="topScrewCount" value="0" min="0" max="24" step="1"></span></label>
+      <label>Screw head
+        <select id="topScrewHead">
+          <option value="pan" selected>Pan head (clearance hole; head circle marked)</option>
+          <option value="flat">Flat head (countersunk)</option>
+        </select></label>
+      <label>Tab boss diameter <span class="hint">(10–11 mm leaves room to re-drill #4 → #6 → #8)</span>
+        <span class="row"><input type="number" id="tabBossMm" value="11" min="8" max="16" step="0.5"><span class="unit">mm</span></span></label>
+      <label>Tab depth <span class="hint">(full size below the glue surface, then a 45° underside)</span>
+        <span class="row"><input type="number" id="tabDepthMm" value="12" min="6" max="30" step="1"><span class="unit">mm</span></span></label>
+
+      <h3>Neck screws</h3>
+      <label>Hole spacing across the neck
+        <span class="row"><input type="number" id="neckScrewSpanXIn" value="0.875" min="0.4" max="2" step="0.0625"><span class="unit">in</span></span></label>
+      <label>Hole spacing along the neck
+        <span class="row"><input type="number" id="neckScrewSpanYIn" value="1.75" min="0.5" max="3" step="0.0625"><span class="unit">in</span></span></label>
+      <label>Neck screw size <span class="hint">(sets the clearance hole: 5.2 mm for #10, 4.6 mm for #8)</span>
+        <select id="neckScrewSize">
+          <option value="#10" selected>#10 wood screw (default)</option>
+          <option value="#8">#8 wood screw</option>
+          <option value="custom">Custom hole size</option>
+        </select></label>
+      <label>Screw clearance hole <span class="hint">(follows the size above; type a number to override it)</span>
+        <span class="row"><input type="number" id="neckScrewHoleMm" value="5.2" min="3" max="7" step="0.1"><span class="unit">mm</span></span></label>
+      <label>Back plate thickness <span class="hint">(for the screw length)</span>
+        <span class="row"><input type="number" id="plateThicknessMm" value="3" min="1" max="8" step="0.5"><span class="unit">mm</span></span></label>
+      <label>Screw bite into the neck
+        <span class="row"><input type="number" id="screwBiteMm" value="19" min="10" max="30" step="1"><span class="unit">mm</span></span></label>
+      <label>Well diameter <span class="hint">(0 = from the screw size: 10.5 mm for a #10 pan head, 9.4 mm for #8; type a number to override it)</span>
+        <span class="row"><input type="number" id="wellDiameterMm" value="10.5" min="6" max="25" step="0.1"><span class="unit">mm</span></span></label>
+      <label>Well depth <span class="hint">(from the back face; 0 = head height + 1 mm: 4.5 mm for a #10 pan head, 4.2 mm for #8; type a number to override it)</span>
+        <span class="row"><input type="number" id="wellFloorMm" value="4.5" min="2" max="40" step="0.1"><span class="unit">mm</span></span></label>
+
+      <h3>Back access panel</h3>
+      <label>Opening length <span class="hint">(along the body)</span>
+        <span class="row"><input type="number" id="accessLengthMm" value="110" min="30" max="200" step="1"><span class="unit">mm</span></span></label>
+      <label>Opening width <span class="hint">(across the body)</span>
+        <span class="row"><input type="number" id="accessWidthMm" value="75" min="30" max="200" step="1"><span class="unit">mm</span></span></label>
+      <label>Opening corner radius
+        <span class="row"><input type="number" id="accessCornerMm" value="20" min="2" max="100" step="1"><span class="unit">mm</span></span></label>
+      <label>Opening position <span class="hint">(centre, fraction of the length from the tail)</span>
+        <span class="row"><input type="number" id="accessPos" value="0.33" min="0.1" max="0.9" step="0.01"></span></label>
+      <label>Cover thickness <span class="hint">(= recess depth; the seat is a 45° bevel this wide)</span>
+        <span class="row"><input type="number" id="coverThicknessMm" value="4" min="2" max="8" step="0.5"><span class="unit">mm</span></span></label>
+      <label>Cover fit <span class="hint">(cover cut this much smaller all round)</span>
+        <span class="row"><input type="number" id="coverFitMm" value="0.2" min="0" max="1" step="0.05"><span class="unit">mm</span></span></label>
+      <label>Ring round the recess <span class="hint">(raised inside the body)</span>
+        <span class="row"><input type="number" id="accessRingMm" value="5" min="2" max="15" step="0.5"><span class="unit">mm</span></span></label>
+      <label>Ring height above the recess
+        <span class="row"><input type="number" id="accessRingHeightMm" value="4" min="1" max="15" step="0.5"><span class="unit">mm</span></span></label>
+      <label>Cover screws <span class="hint">(0 = none)</span>
+        <span class="row"><input type="number" id="coverScrews" value="4" min="0" max="8" step="1"></span></label>
+      <label>Pilot hole in the body <span class="hint">(#2 / M2.5 self-tapping)</span>
+        <span class="row"><input type="number" id="coverScrewHoleMm" value="2" min="1" max="4" step="0.1"><span class="unit">mm</span></span></label>
+      <label>Clearance hole in the cover
+        <span class="row"><input type="number" id="coverScrewClearMm" value="2.8" min="1.5" max="5" step="0.1"><span class="unit">mm</span></span></label>
+
+      <h3>Print bed</h3>
+      <label>Bed margin, total per axis <span class="hint">(the body is kept this much shorter and narrower than the bed, split between the two sides: 2 mm = 1 mm each side. Picking a bed sets it: 2 mm for the H2C, 5 mm for the 12.9 in square; edit it freely after)</span>
+        <span class="row"><input type="number" id="bedMarginMm" value="2" min="0" max="30" step="0.5"><span class="unit">mm</span></span></label>
+    </details>
+
+    <div id="downloads">
+      <div class="pair">
+        <button type="button" id="dl-body">Body STL</button>
+        <button type="button" id="dl-body-3mf" hidden>Multi-color 3MF (single object)</button>
+      </div>
+      <div class="pair" id="cover-dl-row" hidden>
+        <button type="button" id="dl-cover">Cover plate STL</button>
+      </div>
+      <div class="pair">
+        <button type="button" id="dl-top-svg" class="secondary">Soundboard SVG</button>
+        <button type="button" id="dl-top-dxf" class="secondary">Soundboard DXF</button>
+        <button type="button" id="dl-top-pdf" class="secondary">Soundboard PDF</button>
+      </div>
+      <div class="pair" id="cover-cut-row" hidden>
+        <button type="button" id="dl-cover-svg" class="secondary">Cover outline SVG</button>
+        <button type="button" id="dl-cover-dxf" class="secondary">Cover outline DXF</button>
+      </div>
+    </div>
+    <p class="filename" id="filename"></p>
+  </section>
+
+  <section class="panel output">
+    <div class="tabs" role="tablist">
+      <button type="button" id="tab-body" class="active" role="tab">Body</button>
+      <button type="button" id="tab-sb" role="tab">Soundboard</button>
+      <button type="button" id="pin-preview" class="pin" aria-pressed="true" title="Unpin the preview so it scrolls with the page">📌 Unpin</button>
+    </div>
+    <div id="sb-view" hidden>
+      <div id="sb-svg"></div>
+      <div class="legend">
+        <span><i style="border-color:#ff0000"></i>Outer cut</span>
+        <span><i style="border-color:#0000ff"></i>Inner cuts</span>
+        <span><i style="border-color:#000000"></i>Engrave</span>
+        <span><i style="border-color:#ff00ff"></i>Calibration</span>
+      </div>
+      <div class="readouts">
+        <div><span class="k">Soundboard</span><span class="v" id="sb-size-out">—</span></div>
+        <div><span class="k">Cut compensation</span><span class="v" id="sb-kerf-out">—</span></div>
+        <div><span class="k">Sound hole</span><span class="v" id="sb-hole-out">—</span></div>
+        <div><span class="k">Pickups</span><span class="v" id="sb-pickup-out">—</span></div>
+        <div><span class="k">String keyholes</span><span class="v" id="sb-keyhole-out">—</span></div>
+        <div><span class="k">Clearances</span><span class="v" id="sb-check-out">—</span></div>
+      </div>
+      <p class="warning" id="sb-warnings" hidden></p>
+    </div>
+    <div id="body-view">
+    <div id="preview-wrap">
+      <div id="preview"></div>
+      <p id="preview-fallback" hidden>
+        The 3D preview isn't available in this browser. The downloads still work.
+      </p>
+    </div>
+    <div class="view-row">
+      <button type="button" data-view="body">Body only</button>
+      <button type="button" data-view="assembled">With top</button>
+      <button type="button" data-view="exploded">Exploded</button>
+      <button type="button" data-cam="top">Top</button>
+      <button type="button" data-cam="back">Back face</button>
+      <button type="button" data-cam="pocket">Neck pocket</button>
+    </div>
+    <p class="status" id="status"></p>
+
+    <div class="readouts">
+      <div><span class="k">Overall size</span><span class="v" id="size-out">—</span></div>
+      <div><span class="k">On the bed</span><span class="v" id="bed-out">—</span></div>
+      <div><span class="k">Glue shelf</span><span class="v" id="shelf-out">—</span></div>
+      <div><span class="k">Top panel (plywood)</span><span class="v" id="top-out">—</span></div>
+      <div><span class="k">Neck pocket</span><span class="v" id="pocket-out">—</span></div>
+      <div><span class="k">Neck block</span><span class="v" id="block-out">—</span></div>
+      <div><span class="k">Neck screws</span><span class="v" id="screws-out">—</span></div>
+      <div><span class="k">Ladder braces</span><span class="v" id="braces-out">—</span></div>
+      <div><span class="k">Screw-on top</span><span class="v" id="topscrews-out">—</span></div>
+      <div><span class="k">Fit check</span><span class="v" id="fit-out">—</span></div>
+      <div><span class="k">Back access panel</span><span class="v" id="access-out">—</span></div>
+      <div><span class="k">Tailpiece</span><span class="v" id="tailpiece-out">off</span></div>
+      <div><span class="k">Strap-button boss</span><span class="v" id="strap-out">off</span></div>
+      <div><span class="k">Back inlay</span><span class="v" id="inlay-out">off</span></div>
+      <div><span class="k">Top binding</span><span class="v" id="binding-out">off</span></div>
+      <div><span class="k">Overhangs</span><span class="v" id="overhang-out">—</span></div>
+    </div>
+    </div>
+    <p class="warning" id="warnings" hidden></p>
+
+    <details class="notes" open>
+      <summary>Printing and assembly</summary>
+      <ul>
+        <li>Print the body <strong>back face down</strong>, open side up, as one part. No supports: the walls and the neck block go straight up, and the underside of the glue shelf is a 45° staircase (0.4 mm steps). With screw wells on, the flat round roof of each well is a short bridge.</li>
+        <li>Material: <strong>PETG</strong> (or ASA) — it creeps less than PLA under string and screw load. 0.2 mm layers.</li>
+        <li><strong>7 walls / perimeters</strong> (0.4 mm nozzle): the 3 mm rim and the shelf print fully solid. 6 top and bottom layers, so the 3 mm back floor is solid too.</li>
+        <li>Neck block: <strong>solid in the model</strong> (the pocket plus 8 mm all round, from the back floor to the shelf) — let the slicer do the infill. Set it there: <strong>4+ walls and 30–40% gyroid</strong> in the neck block area (a modifier / height-range or part modifier over the block), normal infill (15–25%) elsewhere. With “Neck block ribs” on, one brace runs across the body through it.</li>
+        <li>Top: laser-cut the plywood top from the soundboard SVG / DXF / PDF (1:1, millimetres; check the 100 mm square first, then hide the calibration layer). Red = outer cut, blue = inner cuts (sound hole, screw holes), black = engrave. The outer edge is cut a hair big (kerf / 2 + the press fit) so it presses into the rim and sits on the shelf; the neck notch comes out at the neck's own width (1.5″ by default; adjust with Neck fit). Glue it to the shelf and the top of the neck block (wood glue or epoxy), weighted flat — or screw it down if the screw-on top is on.</li>
+        <li>Ladder braces (on by default): tall, thin, with a parabolic rounded top; they print straight up from the floor in 0.5 mm steps that only ever get narrower, so no supports.</li>
+        <li>Screw-on top (if on): leave the glue off; screw down through the top into the tabs under the shelf with coarse-thread wood / plastic screws (#4 × ½″ pan head to start). When a hole wears, re-drill the tab for #6, then #8, and pick that size here so the top's holes match. The tabs' undersides are 45° tapers, no supports.</li>
+        <li>Neck: drill pilot holes in the neck through the body's holes, then screw on from the back (through the back plate, or with the screw heads in the wells). Snug, not cranked.</li>
+        <li>Access panel (if on): print the cover plate face down (the STL is the right way up). It drops into the bevelled recess flush with the back and is held by small screws into the ring round the opening.</li>
+      </ul>
+    </details>
+  </section>
+
+</div>
+</main>
+<footer class="mjg-footer"><div class="wrap">
+  <div>&copy; <span id="year"></span> Michael James Guitars &middot; Play, Build &amp; Shop Cigar Box Guitars</div>
+  <div class="mjg-footer-links">
+    <a href="songs.html">Songs</a>
+    <a href="looper.html">Looper</a>
+    <a href="fretboard-builder.html">Fretboard Builder</a>
+    <a href="body-builder.html">Body Builder</a>
+    <a href="shop.html">Shop</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div></footer>
+<div class="cart-drawer" id="cart-drawer" hidden></div>
+<script src="js/site.js"></script>
+<script src="fretboard-builder/engine/vendor/earcut.min.js"></script>
+<script src="fretboard-builder/engine/vendor/clipper.js"></script>
+<script src="fretboard-builder/engine/body-geometry.js"></script>
+<script src="fretboard-builder/engine/soundboard.js"></script>
+<script src="fretboard-builder/engine/stl.js"></script>
+<script src="fretboard-builder/engine/preview.js"></script>
+<script src="fretboard-builder/engine/body-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2017 @@
+/* =================================================
+   DESIGN TOKENS — LIGHT & DARK MODE
+   Modern Teal (#30BDB7) & Deep Slate Palette
+   ================================================= */
+:root {
+    --cbg-bg: #f3f7f8;
+    --cbg-surface: #ffffff;
+    --cbg-surface-alt: #eaf1f3;
+    --cbg-surface-hover: #e8f7f6;
+    --cbg-ink: #0f172a;
+    --cbg-muted: #556677;
+    --cbg-border: #d8e4e8;
+    --cbg-accent: #30BDB7;
+    --cbg-accent-deep: #1e9699;
+    --cbg-accent-hover: #24a39e;
+    --cbg-accent-gradient: linear-gradient(135deg, #30BDB7 0%, #1d8f9e 100%);
+    --cbg-accent-gradient-hover: linear-gradient(135deg, #28aba5 0%, #177c8a 100%);
+    --cbg-accent-soft: rgba(48, 189, 183, 0.14);
+    --cbg-accent-ink: #072227;
+    --cbg-playing-bg: rgba(48, 189, 183, 0.12);
+    --cbg-playing-border: #30BDB7;
+    --cbg-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+
+    /* Chord diagram tokens */
+    --diagram-ink: #0f172a;
+    --diagram-string: #334155;
+    --diagram-fret: #94a3b8;
+    --diagram-muted: #556677;
+    --diagram-dot-text: #ffffff;
+    --chord-head-bg: #1e293b;
+    --chord-note-bg: #dff2f2;
+    --chord-note-ink: #0f172a;
+    --chord-note-sub: #3b6369;
+    --chord-cell-even: #f8fbfc;
+    --chord-diatonic-bg: rgba(48, 189, 183, 0.16);
+    --chord-diatonic-ring: #30BDB7;
+}
+
+[data-theme="dark"] {
+    --cbg-bg: #0c1116;
+    --cbg-surface: #141b23;
+    --cbg-surface-alt: #1b242f;
+    --cbg-surface-hover: #1d2b34;
+    --cbg-ink: #edf4f6;
+    --cbg-muted: #8ea3b0;
+    --cbg-border: #24313e;
+    --cbg-accent: #30BDB7;
+    --cbg-accent-deep: #22989e;
+    --cbg-accent-hover: #3fd0ca;
+    --cbg-accent-gradient: linear-gradient(135deg, #30BDB7 0%, #1f8e9e 100%);
+    --cbg-accent-gradient-hover: linear-gradient(135deg, #3fd0ca 0%, #26a0b0 100%);
+    --cbg-accent-soft: rgba(48, 189, 183, 0.16);
+    --cbg-accent-ink: #061b1f;
+    --cbg-playing-bg: rgba(48, 189, 183, 0.14);
+    --cbg-playing-border: #30BDB7;
+    --cbg-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+
+    /* Chord diagram tokens (dark) */
+    --diagram-ink: #edf4f6;
+    --diagram-string: #9fb4c0;
+    --diagram-fret: #465868;
+    --diagram-muted: #8ea3b0;
+    --diagram-dot-text: #0c1116;
+    --chord-head-bg: #1a2430;
+    --chord-note-bg: #17272e;
+    --chord-note-ink: #edf4f6;
+    --chord-note-sub: #7fd6d2;
+    --chord-cell-even: #171f28;
+    --chord-diatonic-bg: rgba(48, 189, 183, 0.18);
+    --chord-diatonic-ring: #30BDB7;
+}
+
+/* =================================================
+   BASE & BOOTSTRAP THEME BRIDGE
+   ================================================= */
+html {
+    background-color: var(--cbg-bg);
+}
+
+body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--cbg-bg);
+    color: var(--cbg-ink);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.text-muted {
+    color: var(--cbg-muted) !important;
+}
+
+.cbg-surface-card,
+.card {
+    background-color: var(--cbg-surface);
+    border: 1px solid var(--cbg-border);
+    border-radius: 12px;
+    box-shadow: var(--cbg-shadow);
+    color: var(--cbg-ink);
+}
+
+.btn-accent {
+    background: var(--cbg-accent-gradient);
+    border: 1px solid var(--cbg-accent-deep);
+    color: var(--cbg-accent-ink);
+    font-weight: 600;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+    background: var(--cbg-accent-gradient-hover);
+    border-color: var(--cbg-accent-deep);
+    color: var(--cbg-accent-ink);
+}
+
+/* Dark-mode Bootstrap overrides */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] .input-group-text {
+    background-color: var(--cbg-surface);
+    border-color: var(--cbg-border);
+    color: var(--cbg-ink);
+}
+
+[data-theme="dark"] .form-control::placeholder {
+    color: var(--cbg-muted);
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+    background-color: var(--cbg-surface);
+    color: var(--cbg-ink);
+    border-color: var(--cbg-accent);
+    box-shadow: 0 0 0 0.2rem rgba(48, 189, 183, 0.25);
+}
+
+[data-theme="dark"] .list-group-item {
+    background-color: var(--cbg-surface);
+    border-color: var(--cbg-border);
+    color: var(--cbg-ink);
+}
+
+[data-theme="dark"] .modal-content {
+    background-color: var(--cbg-surface);
+    border-color: var(--cbg-border);
+    color: var(--cbg-ink);
+}
+
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-footer {
+    border-color: var(--cbg-border);
+}
+
+[data-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+[data-theme="dark"] .btn-outline-secondary,
+[data-theme="dark"] .btn-outline-dark {
+    color: var(--cbg-ink);
+    border-color: var(--cbg-border);
+}
+
+[data-theme="dark"] .btn-outline-secondary:hover,
+[data-theme="dark"] .btn-outline-dark:hover {
+    background-color: var(--cbg-surface-alt);
+    color: var(--cbg-ink);
+    border-color: var(--cbg-muted);
+}
+
+[data-theme="dark"] .btn-dark {
+    background-color: var(--cbg-accent);
+    border-color: var(--cbg-accent);
+    color: var(--cbg-accent-ink);
+}
+
+/* =================================================
+   HELLO BAR & NAVBAR
+   ================================================= */
+#helloBar {
+    background: linear-gradient(90deg, #0f2027 0%, #173a42 50%, #1d575b 100%);
+    color: #e6f9f8;
+    border: 0;
+    border-radius: 0;
+    padding: calc(0.55rem + env(safe-area-inset-top, 0px)) 2.25rem 0.55rem 1rem;
+    font-size: 0.88rem;
+}
+
+#helloBar p {
+    margin-bottom: 0;
+}
+
+#helloBar .btn-close {
+    float: right;
+    filter: invert(1) grayscale(100%) brightness(200%);
+    opacity: 0.8;
+}
+
+.site-navbar {
+    background-color: var(--cbg-surface);
+    border-bottom: 1px solid var(--cbg-border);
+    padding: 0.65rem 1rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.navbar-brand {
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+    font-size: 1.75rem;
+    letter-spacing: 0.04em;
+    color: var(--cbg-ink) !important;
+}
+
+.navbar-brand span {
+    font-weight: 300;
+    color: var(--cbg-accent);
+}
+
+.nav-pill-btn {
+    border-radius: 999px;
+    border: 1px solid var(--cbg-border);
+    background-color: transparent;
+    color: var(--cbg-ink);
+    font-weight: 500;
+    padding: 0.3rem 0.8rem;
+    transition: all 0.15s ease;
+}
+
+.nav-pill-btn:hover {
+    background-color: var(--cbg-surface-alt);
+    border-color: var(--cbg-accent);
+    color: var(--cbg-ink);
+}
+
+.nav-pill-btn.active {
+    background: var(--cbg-accent-gradient);
+    border-color: var(--cbg-accent-deep);
+    color: var(--cbg-accent-ink);
+    font-weight: 600;
+}
+
+.nav-pill-btn.metro-running {
+    border-color: #22c55e;
+    color: #22c55e;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+}
+
+.nav-icon-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--cbg-border);
+    color: var(--cbg-ink);
+    background: transparent;
+    transition: all 0.15s ease;
+}
+
+.nav-icon-btn:hover {
+    background-color: var(--cbg-surface-alt);
+    border-color: var(--cbg-accent);
+    color: var(--cbg-accent);
+}
+
+.modal-body span {
+    text-decoration: underline;
+}
+
+.cbg-toast {
+    background-color: var(--cbg-accent);
+    color: var(--cbg-accent-ink);
+    font-weight: 600;
+    padding: 0.6rem 1.15rem;
+    border-radius: 999px;
+    position: fixed;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* =================================================
+   SONGS PAGE — TWO-COLUMN & STICKY PLAYER
+   ================================================= */
+.songs-layout {
+    display: block;
+}
+
+.video-column {
+    display: contents;
+}
+
+.video-sticky-shell {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    background-color: var(--cbg-bg);
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    margin-top: -0.75rem;
+}
+
+.songs-layout #videoContainer {
+    border-radius: 12px;
+    box-shadow: var(--cbg-shadow);
+}
+
+@media (min-width: 992px) {
+    .songs-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
+        gap: 1.75rem;
+        align-items: start;
+    }
+
+    .video-column {
+        display: block;
+    }
+}
+
+.embed-responsive {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    overflow: hidden;
+    background-color: #111;
+    border-radius: 12px;
+}
+
+.embed-responsive::before {
+    display: block;
+    content: "";
+}
+
+.embed-responsive .embed-responsive-item,
+.embed-responsive iframe,
+.embed-responsive embed,
+.embed-responsive object,
+.embed-responsive video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.ad {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: inline-block;
+}
+
+.ad-mobile {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.song-info-card {
+    background-color: var(--cbg-surface);
+    border: 1px solid var(--cbg-border);
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--cbg-shadow);
+    min-height: 60px;
+}
+
+.song-info-title {
+    font-family: "Oswald", sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.song-info-artist {
+    font-size: 0.92rem;
+    color: var(--cbg-accent);
+    font-weight: 600;
+}
+
+.song-info-desc {
+    font-size: 0.9rem;
+    color: var(--cbg-muted);
+}
+
+.song-info-tags {
+    font-size: 0.78rem;
+    color: var(--cbg-muted);
+    opacity: 0.85;
+}
+
+.search-icon-addon {
+    background-color: var(--cbg-surface);
+    border-color: var(--cbg-border);
+    color: var(--cbg-muted);
+}
+
+.filter-btn {
+    border-radius: 999px;
+    border: 1px solid var(--cbg-border);
+    background-color: var(--cbg-surface);
+    color: var(--cbg-ink);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.25rem 0.65rem;
+    transition: all 0.14s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--cbg-accent);
+    background-color: var(--cbg-surface-hover);
+    color: var(--cbg-ink);
+}
+
+.filter-btn.active {
+    background: var(--cbg-accent-gradient);
+    border-color: var(--cbg-accent-deep);
+    color: var(--cbg-accent-ink);
+    font-weight: 600;
+}
+
+.song-list-group {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--cbg-shadow);
+}
+
+.list-group-item {
+    cursor: pointer;
+    background-color: var(--cbg-surface);
+    border-color: var(--cbg-border);
+    color: var(--cbg-ink);
+    transition: background-color 0.12s ease;
+}
+
+.list-group-item:hover {
+    background-color: var(--cbg-surface-hover);
+}
+
+.list-group-item.playing {
+    background-color: var(--cbg-playing-bg);
+    border-left: 4px solid var(--cbg-playing-border);
+}
+
+.song-item-title {
+    font-size: 0.92rem;
+    line-height: 1.3;
+}
+
+.song-item-artist {
+    color: var(--cbg-muted);
+    font-weight: 400;
+}
+
+.song-item-tags {
+    font-size: 0.75rem;
+    color: var(--cbg-muted);
+    margin-top: 2px;
+}
+
+.song-action-icon {
+    font-size: 1rem;
+    line-height: 1;
+    padding: 2px;
+    transition: transform 0.12s ease;
+}
+
+.song-action-icon:hover {
+    transform: scale(1.18);
+}
+
+.cbg-tab-list-badge {
+    background: var(--cbg-accent-gradient);
+    color: var(--cbg-accent-ink);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    vertical-align: 1px;
+    padding: 0.18em 0.45em;
+}
+
+/* =================================================
+   INTERACTIVE CBG TAB & CHORD SHEET VIEWER
+   ================================================= */
+.cbg-tab-card {
+    background-color: var(--cbg-surface);
+    border: 1px solid var(--cbg-border);
+    border-radius: 12px;
+    box-shadow: var(--cbg-shadow);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+body.cbg-tab-fullscreen-open {
+    overflow: hidden;
+}
+
+@keyframes cbgTabExpandIn {
+    from {
+        opacity: 0;
+        transform: scale(0.97) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes cbgTabExpandOut {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.97) translateY(10px);
+    }
+}
+
+.cbg-tab-card.cbg-tab-expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+    overflow-y: auto;
+    box-shadow: none;
+    animation: cbgTabExpandIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(142, 163, 176, 0.35) transparent;
+}
+
+.cbg-tab-card.cbg-tab-expanded::-webkit-scrollbar,
+.tab-ascii-pre::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.cbg-tab-card.cbg-tab-expanded::-webkit-scrollbar-track,
+.tab-ascii-pre::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.cbg-tab-card.cbg-tab-expanded::-webkit-scrollbar-thumb,
+.tab-ascii-pre::-webkit-scrollbar-thumb {
+    background-color: rgba(142, 163, 176, 0.32);
+    border-radius: 999px;
+}
+
+.cbg-tab-card.cbg-tab-expanded::-webkit-scrollbar-thumb:hover,
+.tab-ascii-pre::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(48, 189, 183, 0.65);
+}
+
+.cbg-tab-card.cbg-tab-expanded.cbg-tab-closing {
+    animation: cbgTabExpandOut 180ms ease forwards;
+    pointer-events: none;
+}
+
+.cbg-tab-card.cbg-tab-expanded .cbg-tab-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding-top: calc(0.9rem + env(safe-area-inset-top, 0px));
+}
+
+.cbg-tab-card.cbg-tab-expanded .cbg-tab-body,
+.cbg-tab-card.cbg-tab-expanded .cbg-tab-chords-strip,
+.cbg-tab-card.cbg-tab-expanded .cbg-tab-toolbar {
+    padding-left: clamp(1rem, 3vw, 2.5rem);
+    padding-right: clamp(1rem, 3vw, 2.5rem);
+}
+
+.cbg-tab-header {
+    padding: 0.9rem 1.15rem;
+    border-bottom: 1px solid var(--cbg-border);
+    background-color: var(--cbg-surface-alt);
+}
+
+.cbg-tab-title {
+    font-family: "Oswald", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--cbg-ink);
+}
+
+.tab-meta-badge {
+    background-color: var(--cbg-surface);
+    color: var(--cbg-ink);
+    border: 1px solid var(--cbg-border);
+    font-weight: 600;
+    font-size: 0.72rem;
+}
+
+.cbg-tab-toolbar {
+    padding: 0.65rem 1.15rem;
+    border-bottom: 1px solid var(--cbg-border);
+    background-color: var(--cbg-surface);
+}
+
+.cbg-tab-toolbar .btn.active {
+    background: var(--cbg-accent-gradient);
+    border-color: var(--cbg-accent-deep);
+    color: var(--cbg-accent-ink);
+}
+
+.tab-step-val {
+    opacity: 1 !important;
+    font-weight: 600;
+    color: var(--cbg-ink) !important;
+}
+
+.cbg-tab-chords-strip {
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid var(--cbg-border);
+    background-color: var(--cbg-surface-alt);
+}
+
+.tab-sub-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--cbg-muted);
+}
+
+.tab-diagrams-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.tab-diagram-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.45rem 0.55rem 0.35rem;
+    border: 1px solid var(--cbg-border);
+    border-radius: 10px;
+    background-color: var(--cbg-surface);
+    color: var(--cbg-ink);
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tab-diagram-card:hover {
+    border-color: var(--cbg-accent);
+    transform: translateY(-2px);
+}
+
+.tab-diagram-card.strummed {
+    border-color: var(--cbg-accent);
+    box-shadow: 0 0 0 3px var(--cbg-accent-soft);
+}
+
+.tab-diagram-name {
+    font-family: "Oswald", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.15rem;
+}
+
+.cbg-tab-body {
+    padding: 1rem 1.15rem 1.25rem;
+    line-height: 1.5;
+}
+
+.tab-strum-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--cbg-border);
+    background-color: var(--cbg-surface-alt);
+    font-size: 0.82rem;
+}
+
+.tab-strum-title {
+    font-weight: 600;
+    color: var(--cbg-muted);
+}
+
+.tab-strum-arrows {
+    font-weight: 700;
+    color: var(--cbg-accent-deep);
+    letter-spacing: 0.08em;
+}
+
+[data-theme="dark"] .tab-strum-arrows {
+    color: var(--cbg-accent);
+}
+
+.tab-ascii-pre {
+    background-color: var(--cbg-surface-alt);
+    border: 1px solid var(--cbg-border);
+    border-radius: 8px;
+    padding: 0.75rem 0.9rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85em;
+    color: var(--cbg-ink);
+    overflow-x: auto;
+}
+
+.tab-section-heading {
+    font-family: "Oswald", sans-serif;
+    font-size: 0.92em;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--cbg-accent-deep);
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+}
+
+[data-theme="dark"] .tab-section-heading {
+    color: var(--cbg-accent);
+}
+
+.tab-chord-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin-bottom: 0.5rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.tab-pair {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-right: 0.15em;
+}
+
+.tab-chord-spacer {
+    font-size: 0.85em;
+    line-height: 1.2;
+}
+
+.tab-chord-pill {
+    border: 0;
+    background: transparent;
+    color: var(--cbg-accent-deep);
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    font-size: 0.85em;
+    line-height: 1.25;
+    padding: 0.05rem 0.3rem;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 2px;
+    transition: background-color 0.12s ease, transform 0.1s ease;
+}
+
+[data-theme="dark"] .tab-chord-pill {
+    color: var(--cbg-accent);
+}
+
+.tab-chord-pill.highlighted {
+    background-color: var(--cbg-accent-soft);
+}
+
+.tab-chord-pill:hover {
+    background: var(--cbg-accent-gradient);
+    color: var(--cbg-accent-ink);
+}
+
+.tab-lyric-seg,
+.tab-lyric-only {
+    white-space: pre-wrap;
+    color: var(--cbg-ink);
+}
+
+.tab-chord-popover {
+    position: absolute;
+    z-index: 1080;
+    background-color: var(--cbg-surface);
+    border: 1px solid var(--cbg-accent);
+    border-radius: 10px;
+    padding: 0.55rem 0.7rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    min-width: 110px;
+}
+
+/* =================================================
+   LEARN / COURSES PAGE
+   ================================================= */
+#course {
+    font-family: "Oswald", sans-serif;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+#videoList .list-group-item i {
+    float: right;
+}
+
+.course-list {
+    background-color: var(--cbg-surface-alt);
+    border-top: 1px solid var(--cbg-border);
+}
+
+.course-progress-bar {
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--cbg-border);
+}
+
+/* =================================================
+   CHORD CHART, SCALES & 12-BAR BLUES
+   ================================================= */
+.chord-banner {
+    background: linear-gradient(135deg, #0c1821 0%, #143642 52%, #1f6f78 100%);
+    color: #fff;
+    padding: 1.55rem 1rem;
+}
+
+.chord-banner-title {
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    letter-spacing: 0.06em;
+}
+
+.chord-banner-subtitle {
+    font-family: "Oswald", sans-serif;
+    font-weight: 300;
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    color: #9ef0eb;
+}
+
+.chord-controls-bar {
+    background-color: var(--cbg-surface);
+    border-color: var(--cbg-border) !important;
+}
+
+.cbg-tool-tabs .nav-link {
+    border-radius: 999px;
+    border: 1px solid var(--cbg-border);
+    background-color: var(--cbg-surface);
+    color: var(--cbg-ink);
+    font-weight: 600;
+    padding: 0.45rem 1.1rem;
+}
+
+.cbg-tool-tabs .nav-link:hover {
+    border-color: var(--cbg-accent);
+}
+
+.cbg-tool-tabs .nav-link.active {
+    background: var(--cbg-accent-gradient);
+    border-color: var(--cbg-accent-deep);
+    color: var(--cbg-accent-ink);
+}
+
+.chord-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--cbg-border);
+    border-radius: 12px;
+    background: var(--cbg-surface);
+}
+
+.chord-grid-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    min-width: 820px;
+}
+
+.chord-grid-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background-color: var(--chord-head-bg);
+    color: #fff;
+    font-family: "Oswald", sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 0.03em;
+    text-align: center;
+    padding: 0.6rem 0.25rem;
+    border-bottom: 2px solid var(--cbg-border);
+}
+
+.note-col-header {
+    width: 68px;
+}
+
+.note-label-cell {
+    background-color: var(--chord-note-bg);
+    color: var(--chord-note-ink);
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+    padding: 0.35rem 0.25rem;
+    border-bottom: 1px solid var(--cbg-border);
+    user-select: none;
+}
+
+.note-col-left {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    border-right: 1px solid var(--cbg-border);
+}
+
+thead .note-col-left {
+    z-index: 6;
+}
+
+.note-col-right {
+    border-left: 1px solid var(--cbg-border);
+}
+
+.note-main {
+    display: block;
+    font-size: 1.35rem;
+    line-height: 1.1;
+}
+
+.note-sub {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--chord-note-sub);
+    line-height: 1.1;
+    margin-top: 2px;
+}
+
+.chord-cell {
+    position: relative;
+    text-align: center;
+    vertical-align: middle;
+    padding: 0.35rem 0.15rem;
+    border-bottom: 1px solid var(--cbg-border);
+    border-right: 1px solid var(--cbg-border);
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+    background-color: var(--cbg-surface);
+}
+
+.chord-voicing-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--cbg-muted);
+    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    z-index: 2;
+    transition: opacity 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.chord-voicing-nav.prev { left: 1px; }
+.chord-voicing-nav.next { right: 1px; }
+
+.chord-cell:hover .chord-voicing-nav,
+.chord-cell:focus-within .chord-voicing-nav,
+.chord-voicing-nav:focus-visible {
+    opacity: 1;
+}
+
+.chord-voicing-nav:hover {
+    background-color: var(--cbg-accent-soft);
+    color: var(--cbg-accent-deep);
+}
+
+[data-theme="dark"] .chord-voicing-nav:hover {
+    color: var(--cbg-accent);
+}
+
+.chord-voicing-badge {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--cbg-muted);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s ease;
+}
+
+.chord-cell:hover .chord-voicing-badge,
+.chord-mobile-card:hover .chord-voicing-badge,
+.chord-voicing-badge.is-alt {
+    opacity: 0.9;
+}
+
+.chord-voicing-badge.is-alt {
+    color: var(--cbg-accent-deep);
+}
+
+[data-theme="dark"] .chord-voicing-badge.is-alt {
+    color: var(--cbg-accent);
+}
+
+.chord-grid-table tbody tr:nth-child(even) .chord-cell {
+    background-color: var(--chord-cell-even);
+}
+
+.chord-cell:hover {
+    background-color: var(--cbg-surface-hover) !important;
+}
+
+.chord-cell.diatonic-highlight {
+    background-color: var(--chord-diatonic-bg) !important;
+    box-shadow: inset 0 0 0 1.5px var(--chord-diatonic-ring);
+}
+
+.chord-svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Mobile collapsible note accordion */
+.chord-mobile-accordion .chord-acc-item {
+    border: 1px solid var(--cbg-border);
+    background-color: var(--cbg-surface);
+    margin-bottom: 0.5rem;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.chord-mobile-accordion .chord-acc-btn {
+    background-color: var(--chord-note-bg);
+    color: var(--chord-note-ink);
+    font-family: "Oswald", sans-serif;
+    padding: 0.65rem 0.9rem;
+    box-shadow: none;
+}
+
+.chord-mobile-accordion .chord-acc-btn:not(.collapsed) {
+    background-color: var(--chord-note-bg);
+    color: var(--chord-note-ink);
+    box-shadow: none;
+}
+
+[data-theme="dark"] .chord-mobile-accordion .accordion-button::after {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.chord-acc-note {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.chord-acc-meta {
+    font-family: "Inter", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--chord-note-sub);
+}
+
+.chord-mobile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+@media (min-width: 520px) {
+    .chord-mobile-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.chord-mobile-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 0.25rem 0.35rem;
+    border: 1px solid var(--cbg-border);
+    border-radius: 8px;
+    background: var(--cbg-surface);
+    color: var(--cbg-ink);
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.chord-mobile-card .chord-voicing-nav {
+    opacity: 0.72;
+    top: 56%;
+    width: 24px;
+    height: 36px;
+}
+
+.chord-mobile-card:hover,
+.chord-mobile-card:active {
+    background-color: var(--cbg-surface-hover);
+    border-color: var(--cbg-accent);
+}
+
+.chord-mobile-card.diatonic-highlight {
+    background-color: var(--chord-diatonic-bg);
+    border-color: var(--chord-diatonic-ring);
+}
+
+.chord-mobile-card-title {
+    font-family: "Oswald", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--cbg-ink);
+    margin-bottom: 0.2rem;
+}
+
+/* Interactive Scale & Fretboard */
+.scale-legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    vertical-align: -1px;
+    margin-right: 4px;
+}
+
+.scale-legend-dot.root { background: #30BDB7; }
+.scale-legend-dot.blue { background: #6366f1; }
+.scale-legend-dot.tone { background: #475569; }
+[data-theme="dark"] .scale-legend-dot.tone { background: #94a3b8; }
+
+.fretboard-scroll-wrap {
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+}
+
+.fretboard-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    background: linear-gradient(180deg, #1b2832 0%, #111b22 100%);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fretboard-table thead th {
+    background: #0d151b;
+    color: #b7c9d4;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 0.45rem 0.2rem;
+    border-bottom: 2px solid #2b414f;
+}
+
+.fretboard-table thead th.has-inlay {
+    color: #30BDB7;
+}
+
+.fb-cell {
+    position: relative;
+    height: 52px;
+    text-align: center;
+    vertical-align: middle;
+    border-right: 2px solid #9c8c7e;
+}
+
+.fb-cell::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2px;
+    background: linear-gradient(90deg, #d6d3d1, #a8a29e);
+    z-index: 1;
+}
+
+.fb-open-cell {
+    background: #231914;
+    border-right: 5px solid #e7e5e4;
+    width: 60px;
+}
+
+.fb-open-label {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #a8a29e;
+    background: #231914;
+    padding: 0 4px;
+}
+
+.fb-note-dot {
+    position: relative;
+    z-index: 2;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.fb-note-dot.root { background: #30BDB7; color: #062126; }
+.fb-note-dot.blue { background: #6366f1; }
+.fb-note-dot.tone { background: #475569; }
+
+.fb-note-dot:hover {
+    transform: scale(1.14);
+    box-shadow: 0 0 12px rgba(48, 189, 183, 0.65);
+}
+
+.fb-note-dot.plucked {
+    transform: scale(1.24);
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.9);
+}
+
+/* 12-Bar Blues Progression */
+.blues-chord-card {
+    background: var(--cbg-surface-alt);
+    border: 1px solid var(--cbg-border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.blues-chord-card:hover {
+    border-color: var(--cbg-accent);
+    transform: translateY(-2px);
+}
+
+.blues-12bar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.55rem;
+}
+
+@media (max-width: 576px) {
+    .blues-12bar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.blues-bar-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.65rem 0.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--cbg-border);
+    background: var(--cbg-surface-alt);
+    color: var(--cbg-ink);
+    cursor: pointer;
+    transition: all 0.12s ease;
+}
+
+.blues-bar-cell:hover,
+.blues-bar-cell.active {
+    border-color: var(--cbg-accent);
+    background: var(--cbg-accent-soft);
+}
+
+.blues-bar-num {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    color: var(--cbg-muted);
+}
+
+.blues-bar-chord {
+    font-family: "Oswald", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.blues-bar-roman {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--cbg-accent);
+}
+
+@media (max-width: 991px) {
+    .note-col-right {
+        display: none;
+    }
+    .chord-grid-table {
+        min-width: 720px;
+    }
+}
+
+/* =================================================
+   TUNER & METRONOME MODALS / STANDALONE PWA
+   ================================================= */
+.tuner-modal-content,
+.metro-modal-content {
+    background: #1a1a1f !important;
+    color: #f8f9fa !important;
+    border: 1px solid #32343d !important;
+}
+
+html.tuner-standalone-html {
+    background-color: #0b141a !important;
+    min-height: 100%;
+}
+
+.tuner-standalone-body {
+    background: linear-gradient(160deg, #0b141a 0%, #122a33 55%, #0e1e26 100%);
+    background-color: #0b141a;
+    color: #f8f9fa;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(1.25rem + env(safe-area-inset-top, 0px)) 1rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+.tuner-standalone-wrapper {
+    width: 100%;
+    max-width: 460px;
+}
+
+.tuner-app-brand {
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    letter-spacing: 0.06em;
+    color: #fff;
+}
+
+.tuner-app-brand span {
+    font-weight: 300;
+    color: #30BDB7;
+}
+
+.tuner-shell.tuner-standalone {
+    background: rgba(26, 26, 31, 0.92);
+    border: 1px solid #343640;
+    border-radius: 14px;
+    padding: 1.25rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.tuner-select {
+    background-color: #272932 !important;
+    color: #fff !important;
+    border-color: #444755 !important;
+    width: auto;
+    max-width: 100%;
+}
+
+.tuner-select:focus {
+    border-color: #30BDB7 !important;
+    box-shadow: 0 0 0 0.2rem rgba(48, 189, 183, 0.25) !important;
+}
+
+.tuner-display,
+.metro-display {
+    background: #121318;
+    border: 1px solid #2c2e38;
+    border-radius: 12px;
+    padding: 1.15rem 1rem 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.tuner-status-pill {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: #2b2d36;
+    color: #b8bcc8;
+    margin-bottom: 0.45rem;
+}
+
+.tuner-status-pill.listening { background: #1f3347; color: #7cc4ff; }
+.tuner-status-pill.in-tune   { background: #143d27; color: #4ade80; }
+.tuner-status-pill.flat,
+.tuner-status-pill.sharp     { background: #422b15; color: #fbbf24; }
+.tuner-status-pill.error     { background: #471c22; color: #f87171; }
+
+.tuner-note-readout {
+    font-family: "Oswald", sans-serif;
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #e9ecef;
+    margin: 0.25rem 0;
+    transition: color 0.12s ease, text-shadow 0.12s ease;
+}
+
+.tuner-note-readout.in-tune {
+    color: #4ade80;
+    text-shadow: 0 0 18px rgba(74, 222, 128, 0.45);
+}
+.tuner-note-readout.close { color: #fbbf24; }
+.tuner-note-readout.off   { color: #f87171; }
+
+.tuner-freq-readout {
+    font-size: 0.82rem;
+    color: #9ea3b0;
+}
+
+.tuner-input-meter {
+    width: 120px;
+    height: 4px;
+    border-radius: 999px;
+    background: #232833;
+    margin: 0.45rem auto 0;
+    overflow: hidden;
+}
+
+.tuner-input-meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #30BDB7, #4ade80);
+    transition: width 0.06s linear;
+}
+
+.tuner-gauge-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: #8f95a5;
+    margin-bottom: 0.35rem;
+}
+
+.tuner-gauge-center-label {
+    color: #4ade80;
+    font-weight: 700;
+}
+
+.tuner-meter-track {
+    position: relative;
+    height: 16px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #3b1d24 0%, #3a2e1a 35%, #193826 50%, #3a2e1a 65%, #3b1d24 100%);
+    border: 1px solid #353844;
+    overflow: hidden;
+}
+
+.tuner-meter-zone {
+    position: absolute;
+    left: 44%;
+    width: 12%;
+    top: 0;
+    bottom: 0;
+    background: rgba(74, 222, 128, 0.22);
+}
+
+.tuner-meter-center {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.55);
+    transform: translateX(-50%);
+}
+
+.tuner-meter-needle {
+    position: absolute;
+    left: 50%;
+    top: 1px;
+    bottom: 1px;
+    width: 6px;
+    border-radius: 3px;
+    background: #fff;
+    transform: translateX(-50%);
+    transition: left 0.06s linear, background-color 0.12s ease;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.tuner-meter-needle.in-tune { background: #4ade80; box-shadow: 0 0 10px rgba(74, 222, 128, 0.85); }
+.tuner-meter-needle.close   { background: #fbbf24; }
+.tuner-meter-needle.off     { background: #f87171; }
+
+.tuner-cents-readout {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #d1d5db;
+    margin-top: 0.35rem;
+}
+
+.tuner-section-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #9ea3b0;
+}
+
+.tuner-auto-btn {
+    color: #9ea3b0;
+    font-size: 0.78rem;
+}
+
+.tuner-auto-btn.active {
+    color: #30BDB7;
+    font-weight: 700;
+}
+
+.tuner-strings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+    gap: 0.5rem;
+}
+
+.tuner-string-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.55rem 0.35rem;
+    border-radius: 8px;
+    border: 1px solid #353844;
+    background: #23252e;
+    color: #f8f9fa;
+    cursor: pointer;
+    transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.tuner-string-btn:hover   { background: #2d303c; border-color: #6c7286; }
+.tuner-string-btn.locked  { border-color: #30BDB7; background: #143235; }
+.tuner-string-btn.detected{ border-color: #7cc4ff; background: #1c2c3d; }
+.tuner-string-btn.in-tune { border-color: #4ade80; background: #143d27; }
+
+.tuner-str-num { font-size: 0.68rem; color: #9ea3b0; text-transform: uppercase; }
+.tuner-str-note { font-family: "Oswald", sans-serif; font-size: 1.35rem; font-weight: 700; line-height: 1.15; }
+.tuner-str-hz { font-size: 0.68rem; color: #8f95a5; }
+
+/* Metronome specifics */
+.metro-beats {
+    display: flex;
+    justify-content: center;
+    gap: 0.85rem;
+}
+
+.metro-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #2d303c;
+    border: 1px solid #444755;
+    transition: transform 0.08s ease, background-color 0.08s ease;
+}
+
+.metro-dot.active {
+    background: #30BDB7;
+    transform: scale(1.25);
+    box-shadow: 0 0 10px rgba(48, 189, 183, 0.75);
+}
+
+.metro-dot.accent {
+    background: #4ade80;
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.85);
+}
+
+.metro-bpm-value {
+    font-family: "Oswald", sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #fff;
+}
+
+.metro-bpm-value small {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #9ea3b0;
+}
+
+.metro-slider {
+    max-width: 240px;
+}
+
+.tab-title-print,
+.tab-print-only {
+    display: none;
+}
+
+/* =================================================
+   MOBILE & PRINT
+   ================================================= */
+@media (max-width: 576px) {
+    .btn-sm {
+        font-size: 11px;
+    }
+    #helloBar p {
+        text-align: left;
+    }
+}
+
+@media print {
+    @page {
+        margin: 0.35in;
+    }
+
+    /* Force high-contrast Light Mode when printing, even if Dark Mode is active */
+    :root,
+    [data-theme="dark"] {
+        --cbg-bg: #ffffff;
+        --cbg-surface: #ffffff;
+        --cbg-surface-alt: #f4f6f8;
+        --cbg-surface-hover: #ffffff;
+        --cbg-ink: #0f172a;
+        --cbg-muted: #475569;
+        --cbg-border: #cbd5e1;
+        --cbg-accent: #1d8f9e;
+        --cbg-accent-deep: #0f5e69;
+        --cbg-accent-soft: #e6f6f5;
+        --cbg-accent-ink: #ffffff;
+        --cbg-shadow: none;
+
+        --diagram-ink: #000000;
+        --diagram-string: #222222;
+        --diagram-fret: #777777;
+        --diagram-muted: #333333;
+        --diagram-dot-text: #ffffff;
+        --chord-head-bg: #1e293b;
+        --chord-note-bg: #e2e8f0;
+        --chord-note-ink: #000000;
+        --chord-note-sub: #334155;
+        --chord-cell-even: #f8fafc;
+        --chord-diatonic-bg: #e6f6f5;
+        --chord-diatonic-ring: #1d8f9e;
+    }
+
+    html,
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .chord-banner {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-bottom: 1.5pt solid #000000 !important;
+        padding: 0.15rem 0 0.3rem !important;
+        margin-bottom: 0.35rem !important;
+        width: 100% !important;
+    }
+
+    .chord-banner-title {
+        color: #000000 !important;
+        font-size: 1.4rem !important;
+        line-height: 1.15 !important;
+    }
+
+    .chord-banner-subtitle {
+        color: #334155 !important;
+        font-size: 0.85rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .chord-table-wrap {
+        display: block !important;
+        overflow: visible !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        width: 100% !important;
+    }
+
+    .chord-grid-table {
+        min-width: 0 !important;
+        width: 100% !important;
+        border-collapse: separate !important;
+        border-spacing: 0 !important;
+        table-layout: fixed !important;
+        border: 1.5pt solid #334155 !important;
+    }
+
+    .note-col-header {
+        width: 52px !important;
+    }
+
+    .chord-grid-table thead th {
+        position: static !important;
+        background-color: #f1f5f9 !important;
+        color: #000000 !important;
+        font-size: 0.85rem !important;
+        padding: 0.25rem 0.1rem !important;
+        border-right: 1pt solid #94a3b8 !important;
+        border-bottom: 1.5pt solid #334155 !important;
+    }
+
+    .chord-grid-table tbody td {
+        position: static !important;
+        border-right: 1pt solid #94a3b8 !important;
+        border-bottom: 1pt solid #94a3b8 !important;
+    }
+
+    .chord-grid-table thead th:last-child,
+    .chord-grid-table tbody td:last-child {
+        border-right: none !important;
+    }
+
+    .chord-grid-table tbody tr:last-child td {
+        border-bottom: none !important;
+    }
+
+    .note-col-left {
+        position: static !important;
+    }
+
+    .note-label-cell {
+        background-color: #f8fafc !important;
+        color: #000000 !important;
+        padding: 0.15rem 0.1rem !important;
+    }
+
+    .note-main {
+        font-size: 1.05rem !important;
+    }
+
+    .note-sub {
+        font-size: 0.78rem !important;
+    }
+
+    .note-col-right {
+        display: table-cell !important;
+        border-left: none !important;
+    }
+
+    .chord-cell,
+    .chord-grid-table tbody tr:nth-child(even) .chord-cell {
+        background-color: #ffffff !important;
+        padding: 0.12rem 0.08rem !important;
+    }
+
+    .chord-grid-table .chord-svg {
+        max-height: 60px !important;
+        width: auto !important;
+    }
+
+    .note-label-cell,
+    .chord-grid-table thead th,
+    .tab-chord-pill.highlighted,
+    .fb-note-dot,
+    .scale-legend-dot {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Ink-friendly Scales & Fretboard and 12-Bar Blues */
+    .cbg-surface-card {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0.75rem 0 !important;
+    }
+
+    .cbg-surface-card .form-select {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #94a3b8 !important;
+    }
+
+    .fretboard-scroll-wrap {
+        overflow: visible !important;
+    }
+
+    .fretboard-table {
+        min-width: 0 !important;
+        width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: separate !important;
+        border-spacing: 0 !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        border: 1.5px solid #334155 !important;
+    }
+
+    .fretboard-table thead th {
+        background: #f1f5f9 !important;
+        color: #000000 !important;
+        border-right: 1pt solid #64748b !important;
+        border-bottom: 1.5pt solid #000000 !important;
+    }
+
+    .fretboard-table thead th:last-child,
+    .fretboard-table tbody td:last-child {
+        border-right: none !important;
+    }
+
+    .fretboard-table thead th.has-inlay {
+        color: #000000 !important;
+        text-decoration: underline;
+    }
+
+    .fb-cell {
+        height: 46px !important;
+        background: transparent !important;
+        border-right: 1pt solid #64748b !important;
+    }
+
+    .fb-cell::before {
+        background: none !important;
+        height: 0 !important;
+        border-top: 1.5px solid #334155 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .fb-open-cell {
+        background: #f8fafc !important;
+        border-right: 4px solid #000000 !important;
+    }
+
+    .fb-open-label {
+        background: #f8fafc !important;
+        color: #000000 !important;
+    }
+
+    .fb-note-dot {
+        width: 26px !important;
+        height: 26px !important;
+        font-size: 0.68rem !important;
+        box-shadow: none !important;
+    }
+
+    .fb-note-dot.root,
+    .scale-legend-dot.root {
+        background: #d5f5f3 !important;
+        color: #000000 !important;
+        border: 2px solid #000000 !important;
+    }
+
+    .fb-note-dot.blue,
+    .scale-legend-dot.blue {
+        background: #e0e7ff !important;
+        color: #000000 !important;
+        border: 1.5px dashed #1e3a8a !important;
+    }
+
+    .fb-note-dot.tone,
+    .scale-legend-dot.tone {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1.5px solid #334155 !important;
+    }
+
+    #bluesChordsRow .col-12 {
+        flex: 0 0 33.3333% !important;
+        max-width: 33.3333% !important;
+    }
+
+    .blues-chord-card,
+    .blues-bar-cell {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #94a3b8 !important;
+    }
+
+    .blues-12bar-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+
+    /* Clean, ink-friendly printing for CBG chord sheets & expanded tabs */
+    .songs-layout {
+        display: block !important;
+    }
+
+    .video-column {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    body.cbg-tab-fullscreen-open {
+        overflow: visible !important;
+    }
+
+    .tab-title-screen,
+    .tab-chord-popover {
+        display: none !important;
+    }
+
+    .tab-title-print {
+        display: inline !important;
+    }
+
+    .tab-print-only {
+        display: inline-block !important;
+    }
+
+    .cbg-tab-card,
+    .cbg-tab-card.cbg-tab-expanded {
+        position: static !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        animation: none !important;
+        margin-top: 0 !important;
+    }
+
+    .cbg-tab-header {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-bottom: 2px solid #000000 !important;
+        padding: 0 0 0.6rem 0 !important;
+    }
+
+    .cbg-tab-title {
+        color: #000000 !important;
+        font-size: 1.35rem !important;
+    }
+
+    .tab-meta-badge,
+    .tab-strum-pill {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #94a3b8 !important;
+    }
+
+    .cbg-tab-chords-strip {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+        padding: 0.65rem 0 !important;
+        break-inside: avoid;
+    }
+
+    .tab-diagram-card {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    .cbg-tab-body {
+        padding: 0.75rem 0 0 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .tab-ascii-pre {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #94a3b8 !important;
+        font-size: 11px !important;
+        line-height: 1.45 !important;
+        overflow-x: visible !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+    }
+
+    .tab-section {
+        break-inside: avoid;
+    }
+
+    .tab-section-heading {
+        color: #000000 !important;
+        break-after: avoid;
+    }
+
+    .tab-chord-pill,
+    .tab-strum-arrows {
+        color: #0f5e69 !important;
+    }
+
+    .tab-chord-pill.highlighted {
+        background: #e6f6f5 !important;
+        color: #0f5e69 !important;
+    }
+}

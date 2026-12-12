@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TEPP3727T"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9TEPP3727T');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c1116">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta property="og:image" content="img/cbglessons.png">
+    <meta property="og:description" content="Your favorite cigar box guitar lessons in one spot.">
+    <title>Songs &amp; Tabs — Michael James Guitars</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <!-- Theme init (prevents flash) -->
+    <script src="js/theme.js"></script>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/play.css">
+    <link rel="stylesheet" href="css/cart-drawer.css">
+</head>
+<body>
+<header class="mjg-header no-print"><div class="wrap">
+  <a class="mjg-brand" href="index.html"><span class="brand-mark"><i class="bi bi-music-note-beamed" aria-hidden="true"></i></span>MICHAEL JAMES <span>GUITARS</span></a>
+  <nav id="site-nav" class="mjg-nav"><div class="nav-inner">
+    <a href="songs.html" aria-current="page">Songs</a>
+    <a href="courses.html">Courses</a>
+    <a href="chords.html">Chords</a>
+    <span class="mjg-nav-divider" aria-hidden="true"></span>
+    <a href="fretboard-builder.html">Fretboard Builder</a>
+    <a href="body-builder.html">Body Builder</a>
+    <span class="mjg-nav-divider" aria-hidden="true"></span>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+  </div></nav>
+  <div class="header-controls">
+    <button type="button" class="nav-icon-btn" data-theme-toggle aria-label="Toggle dark mode"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i></button>
+    <button type="button" class="cart-btn" aria-label="Open cart" aria-controls="cart-drawer"><i class="bi bi-cart3" aria-hidden="true"></i><span class="cart-count" data-n="0"></span></button>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+  </div>
+</div></header>
+<div class="play-tools-bar no-print"><div class="wrap">
+  <span class="play-tools-label">320+ CBG Song Tutorials &amp; Interactive Tabs</span>
+  <div class="play-tools-actions">
+    <button type="button" class="play-tool-btn" data-open-tuner><i class="bi bi-soundwave" aria-hidden="true"></i>Tuner</button>
+    <button type="button" class="play-tool-btn" data-open-metronome><i class="bi bi-stopwatch" aria-hidden="true"></i>Beat</button>
+    <a href="looper.html" class="play-tool-btn" style="text-decoration:none"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>Looper</a>
+    <button type="button" class="play-tool-btn" id="shareButton" title="Share current song" aria-label="Share current song"><i class="bi bi-share" aria-hidden="true"></i>Share</button>
+    <button type="button" class="play-tool-btn" data-bs-toggle="modal" data-bs-target="#exampleModal" title="About Lessons" aria-label="About Lessons"><i class="bi bi-question-circle" aria-hidden="true"></i>About</button>
+  </div>
+</div></div>
+
+    <div class="container my-4">
+        <div class="songs-layout">
+            <div class="video-column">
+                <!-- Video Player (sticky with opaque top mask) -->
+                <div class="video-sticky-shell no-print">
+                    <div class="embed-responsive embed-responsive-16by9 d-flex align-items-center justify-content-center" id="videoContainer">
+                        <img src="img/play-mobile.png" class="ad-mobile align-middle d-block d-md-none mx-auto" alt="Michael James Guitars Video Player">
+                        <img src="img/play.png" class="d-none d-md-block ad align-middle" alt="Michael James Guitars Video Player">
+                    </div>
+                </div>
+
+                <!-- Song Info Card -->
+                <div id="songInfo" class="song-info-card no-print"></div>
+
+                <!-- Interactive CBG Tab & Chord Sheet (dynamically loaded when available) -->
+                <div id="cbgTabContainer" class="d-none"></div>
+            </div>
+
+            <div class="list-column no-print">
+                <!-- Search + Shuffle Row -->
+                <div class="input-group mb-2">
+                    <span class="input-group-text search-icon-addon"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control" id="searchInput" placeholder="Search title, artist, tag...">
+                    <button class="btn btn-outline-secondary" type="button" id="shuffleSongBtn" title="Play a random song">
+                        <i class="bi bi-shuffle"></i>
+                    </button>
+                </div>
+
+                <!-- Instructor Filter + Song Count -->
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                    <select id="instructorSelect" class="form-select form-select-sm" style="max-width: 210px;" aria-label="Filter by instructor">
+                        <option value="">All Instructors</option>
+                    </select>
+                    <span class="small text-muted fw-medium" id="songCountBadge">Loading...</span>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="mb-3 d-flex flex-wrap gap-1" id="filterBar">
+                    <button class="btn btn-sm filter-btn" data-tag="hasTab"><i class="bi bi-file-earmark-music me-1" style="color: var(--cbg-accent);"></i>Has Tab</button>
+                    <button class="btn btn-sm filter-btn" data-tag="favorited"><i class="bi bi-star-fill text-warning me-1"></i>Favorited</button>
+                    <button class="btn btn-sm filter-btn" data-tag="learned"><i class="bi bi-check-circle-fill text-success me-1"></i>Learned</button>
+                    <button class="btn btn-sm filter-btn" data-tag="#rock">#Rock</button>
+                    <button class="btn btn-sm filter-btn" data-tag="#blues">#Blues</button>
+                    <button class="btn btn-sm filter-btn" data-tag="#country">#Country</button>
+                    <button class="btn btn-sm filter-btn" data-tag="#beginner">#Beginner</button>
+                    <button class="btn btn-sm filter-btn" data-tag="#slide">#Slide</button>
+                    <button class="btn btn-sm filter-btn" data-tag="#3string">#3-String</button>
+                    <button class="btn btn-sm filter-btn" data-tag="#4string">#4-String</button>
+                </div>
+
+                <!-- Song List -->
+                <ul class="list-group song-list-group" id="songList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-5 no-print">
+        <div class="row text-center">
+            <div class="col-lg-8 offset-lg-2">
+                <p>
+                    <a class="btn btn-accent" data-bs-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+                        <i class="bi bi-plus-circle me-1"></i>Suggest a Tutorial
+                    </a>
+                </p>
+                <div class="collapse" id="collapseExample">
+                    <div class="card card-body">
+                        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScoyBOEnuHcLIdlZVR8x5k491mDanKnuEfoD_0G9cUmskEbAw/viewform?embedded=true" width="100%" height="1550" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="exampleModalLabel">Welcome to Michael James Guitars</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>The content featured on this website is <span>NOT ENDORSED</span> by the creators. Instead, it is one man's attempt to aggregate, organize, and in some cases sequence the best Cigar Box Guitar tutorials on the internet.</p>
+                    <p>If you have any questions or comments, please reach out to Mike Macfadden on <a href="https://www.facebook.com/mike.macfadden.7/" target="_blank">Facebook</a> or <a href="https://x.com/mjmacfadden" target="_blank">Twitter/X</a>.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<footer class="mjg-footer no-print"><div class="wrap">
+  <div>&copy; <span id="year"></span> Michael James Guitars &middot; Play, Build &amp; Shop Cigar Box Guitars</div>
+  <div class="mjg-footer-links">
+    <a href="songs.html">Songs</a>
+    <a href="looper.html">Looper</a>
+    <a href="fretboard-builder.html">Fretboard Builder</a>
+    <a href="body-builder.html">Body Builder</a>
+    <a href="shop.html">Shop</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div></footer>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Song Data & Scripts -->
+    <script src="songsData.js"></script>
+    <script src="cbgTabViewer.js"></script>
+    <script src="js/songs.js"></script>
+    <script src="tuner.js"></script>
+    <script src="metronome.js"></script>
+    <script src="js/site.js"></script>
+</body>
+</html>

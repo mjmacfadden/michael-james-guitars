@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TEPP3727T"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-9TEPP3727T');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c1116">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta property="og:image" content="img/cbglessons.png">
+    <meta property="og:description" content="Interactive 3-string and 4-string cigar box guitar chord chart.">
+    <title>Chords &amp; Scales — Michael James Guitars</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <!-- Theme init -->
+    <script src="js/theme.js"></script>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/play.css">
+    <link rel="stylesheet" href="css/cart-drawer.css">
+</head>
+<body>
+<header class="mjg-header no-print"><div class="wrap">
+  <a class="mjg-brand" href="index.html"><span class="brand-mark"><i class="bi bi-music-note-beamed" aria-hidden="true"></i></span>MICHAEL JAMES <span>GUITARS</span></a>
+  <nav id="site-nav" class="mjg-nav"><div class="nav-inner">
+    <a href="songs.html">Songs</a>
+    <a href="courses.html">Courses</a>
+    <a href="chords.html" aria-current="page">Chords</a>
+    <span class="mjg-nav-divider" aria-hidden="true"></span>
+    <a href="fretboard-builder.html">Fretboard Builder</a>
+    <a href="body-builder.html">Body Builder</a>
+    <span class="mjg-nav-divider" aria-hidden="true"></span>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+  </div></nav>
+  <div class="header-controls">
+    <button type="button" class="nav-icon-btn" data-theme-toggle aria-label="Toggle dark mode"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i></button>
+    <button type="button" class="cart-btn" aria-label="Open cart" aria-controls="cart-drawer"><i class="bi bi-cart3" aria-hidden="true"></i><span class="cart-count" data-n="0"></span></button>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+  </div>
+</div></header>
+<div class="play-tools-bar no-print"><div class="wrap">
+  <span class="play-tools-label">Interactive 3- &amp; 4-String Chords &amp; Scales</span>
+  <div class="play-tools-actions">
+    <button type="button" class="play-tool-btn" data-open-tuner><i class="bi bi-soundwave" aria-hidden="true"></i>Tuner</button>
+    <button type="button" class="play-tool-btn" data-open-metronome><i class="bi bi-stopwatch" aria-hidden="true"></i>Beat</button>
+    <a href="looper.html" class="play-tool-btn" style="text-decoration:none"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>Looper</a>
+    <button type="button" class="play-tool-btn" id="chordShareButton" title="Share this tuning" aria-label="Share this tuning"><i class="bi bi-share" aria-hidden="true"></i>Share</button>
+    <button type="button" class="play-tool-btn" data-bs-toggle="modal" data-bs-target="#exampleModal" title="About Lessons" aria-label="About Lessons"><i class="bi bi-question-circle" aria-hidden="true"></i>About</button>
+  </div>
+</div></div>
+
+    <!-- Chart Banner -->
+    <div class="chord-banner text-center">
+        <div class="container">
+            <h1 class="chord-banner-title mb-1">CIGAR BOX GUITAR CHORDS</h1>
+            <p class="chord-banner-subtitle mb-0" id="tuningSubtitle">3-STRING TUNED G-D-G (OPEN G)</p>
+        </div>
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="chord-controls-bar border-bottom no-print">
+        <div class="container py-3">
+            <div class="row g-2 align-items-center justify-content-between">
+                <div class="col-auto d-flex align-items-center gap-2 flex-wrap">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="String count">
+                        <button type="button" class="btn btn-dark" id="btn3String" data-strings="3">3-String</button>
+                        <button type="button" class="btn btn-outline-dark" id="btn4String" data-strings="4">4-String</button>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-1">
+                        <label for="tuningSelect" class="form-label mb-0 small fw-semibold text-muted">Tuning:</label>
+                        <select id="tuningSelect" class="form-select form-select-sm" style="width: auto;"></select>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-1">
+                        <label for="keyHighlightSelect" class="form-label mb-0 small fw-semibold text-muted">Highlight Key:</label>
+                        <select id="keyHighlightSelect" class="form-select form-select-sm" style="width: auto;">
+                            <option value="">None</option>
+                            <option value="G">Key of G</option>
+                            <option value="C">Key of C</option>
+                            <option value="D">Key of D</option>
+                            <option value="A">Key of A</option>
+                            <option value="E">Key of E</option>
+                            <option value="F">Key of F</option>
+                            <option value="Bb">Key of Bb</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-auto d-flex align-items-center gap-3 flex-wrap">
+                    <div class="form-check form-switch mb-0">
+                        <input class="form-check-input" type="checkbox" role="switch" id="leftHandedToggle">
+                        <label class="form-check-label small" for="leftHandedToggle">Left-Handed</label>
+                    </div>
+                    <button class="btn btn-sm btn-outline-secondary" id="printChartBtn" onclick="window.print();">
+                        <i class="bi bi-printer me-1"></i>Print
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section Mode Tabs -->
+    <div class="container mt-4 no-print">
+        <ul class="nav nav-pills cbg-tool-tabs justify-content-center gap-2" id="chordToolTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="tab-chords" data-bs-toggle="pill" data-bs-target="#pane-chords" type="button" role="tab">
+                    <i class="bi bi-grid-3x3-gap me-1"></i>Chord Chart
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-scales" data-bs-toggle="pill" data-bs-target="#pane-scales" type="button" role="tab">
+                    <i class="bi bi-sliders2 me-1"></i>Scales &amp; Fretboard
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-blues" data-bs-toggle="pill" data-bs-target="#pane-blues" type="button" role="tab">
+                    <i class="bi bi-music-note-beamed me-1"></i>12-Bar Blues
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <div class="tab-content">
+        <!-- Pane 1: Chord Chart -->
+        <div class="tab-pane fade show active" id="pane-chords" role="tabpanel">
+            <div class="container my-4">
+                <div class="chord-table-wrap shadow-sm d-none d-md-block">
+                    <table class="chord-grid-table" id="chordGridTable" aria-label="Cigar Box Guitar Chord Chart">
+                        <thead>
+                            <tr id="chordHeaderRow"></tr>
+                        </thead>
+                        <tbody id="chordGridBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="d-md-none no-print" id="chordMobileView">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="small text-muted">Tap a note to expand chords</span>
+                        <button class="btn btn-sm btn-outline-secondary" id="btnToggleAllNotes">Expand All</button>
+                    </div>
+                    <div class="accordion chord-mobile-accordion" id="chordMobileAccordion"></div>
+                </div>
+
+                <p class="text-muted small text-center mt-3 no-print">
+                    <i class="bi bi-volume-up me-1"></i>Tip: Tap any chord diagram to hear it strummed, inspect the notes, and cycle through alternate neck positions.
+                </p>
+            </div>
+        </div>
+
+        <!-- Pane 2: Scales & Fretboard Explorer -->
+        <div class="tab-pane fade" id="pane-scales" role="tabpanel">
+            <div class="container my-4">
+                <div class="cbg-surface-card p-3 p-md-4">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                        <div>
+                            <h2 class="h5 fw-bold mb-0">Interactive Scale &amp; Fretboard Explorer</h2>
+                            <p class="small text-muted mb-0 no-print">Click any highlighted note on the fretboard to hear it.</p>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <select id="scaleRootSelect" class="form-select form-select-sm" style="width: auto;" aria-label="Scale root note">
+                                <option value="7">G</option>
+                                <option value="9">A</option>
+                                <option value="10">Bb</option>
+                                <option value="11">B</option>
+                                <option value="0">C</option>
+                                <option value="2">D</option>
+                                <option value="3">Eb</option>
+                                <option value="4">E</option>
+                                <option value="5">F</option>
+                                <option value="6">F#</option>
+                            </select>
+                            <select id="scaleTypeSelect" class="form-select form-select-sm" style="width: auto;" aria-label="Scale type">
+                                <option value="blues">Blues Scale</option>
+                                <option value="minPent">Minor Pentatonic</option>
+                                <option value="majPent">Major Pentatonic</option>
+                                <option value="major">Major Scale</option>
+                                <option value="mixolydian">Mixolydian (Blues Rock)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3 small mb-3">
+                        <span><span class="scale-legend-dot root"></span> Root Note</span>
+                        <span><span class="scale-legend-dot blue"></span> Blue Note (♭5)</span>
+                        <span><span class="scale-legend-dot tone"></span> Scale Tone</span>
+                    </div>
+
+                    <div class="fretboard-scroll-wrap">
+                        <div id="scaleFretboardMount"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pane 3: 12-Bar Blues Helper -->
+        <div class="tab-pane fade" id="pane-blues" role="tabpanel">
+            <div class="container my-4">
+                <div class="cbg-surface-card p-3 p-md-4">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                        <div>
+                            <h2 class="h5 fw-bold mb-0">12-Bar Blues Progression Helper</h2>
+                            <p class="small text-muted mb-0 no-print">Classic I – IV – V blues shapes for your current tuning. Tap any chord or bar to hear it.</p>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <select id="bluesKeySelect" class="form-select form-select-sm" style="width: auto;" aria-label="Blues key">
+                                <option value="7">Key of G</option>
+                                <option value="2">Key of D</option>
+                                <option value="9">Key of A</option>
+                                <option value="4">Key of E</option>
+                                <option value="0">Key of C</option>
+                                <option value="5">Key of F</option>
+                            </select>
+                            <div class="btn-group btn-group-sm" role="group" aria-label="Blues chord flavor">
+                                <button type="button" class="btn btn-dark" id="bluesFlavor7">7th (I7–IV7–V7)</button>
+                                <button type="button" class="btn btn-outline-dark" id="bluesFlavorMaj">Major (I–IV–V)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- I, IV, V Chord Cards -->
+                    <div class="row g-3 mb-4" id="bluesChordsRow"></div>
+
+                    <!-- 12-Bar Grid -->
+                    <h3 class="h6 fw-bold text-uppercase text-muted mb-2">12-Bar Progression Chart</h3>
+                    <div class="blues-12bar-grid" id="blues12BarGrid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chord Inspector Modal -->
+    <div class="modal fade" id="chordDetailModal" tabindex="-1" aria-labelledby="chordDetailTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title fw-bold mb-0" id="chordDetailTitle">G Major</h5>
+                        <small class="text-muted" id="chordDetailSub">3-String Open G (G-D-G)</small>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div id="chordDetailSvg" class="my-2"></div>
+                    <div class="d-flex justify-content-center gap-3 small text-muted mb-3">
+                        <span><strong>Frets:</strong> <span id="chordDetailFrets">0 - 0 - 4</span></span>
+                        <span><strong>Notes:</strong> <span id="chordDetailNotes">G - D - B</span></span>
+                    </div>
+                    <div class="d-flex justify-content-center gap-2 mb-3">
+                        <button class="btn btn-dark btn-sm" id="btnStrumChord">
+                            <i class="bi bi-volume-up-fill me-1"></i>Strum
+                        </button>
+                        <button class="btn btn-outline-dark btn-sm" id="btnArpeggioChord">
+                            <i class="bi bi-music-note-beamed me-1"></i>Pick Notes
+                        </button>
+                    </div>
+                    <div class="d-flex justify-content-center align-items-center gap-2 pt-2 border-top">
+                        <button class="btn btn-sm btn-outline-secondary" id="btnPrevVoicing">
+                            <i class="bi bi-chevron-left"></i> Prev
+                        </button>
+                        <span class="small text-muted" id="voicingCounter">Voicing 1 of 1</span>
+                        <button class="btn btn-sm btn-outline-secondary" id="btnNextVoicing">
+                            Next <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="exampleModalLabel">Welcome to Michael James Guitars</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>The content featured on this website is <span>NOT ENDORSED</span> by the creators. Instead, it is one man's attempt to aggregate, organize, and in some cases sequence the best Cigar Box Guitar tutorials on the internet.</p>
+                    <p>If you have any questions or comments, please reach out to Mike Macfadden on <a href="https://www.facebook.com/mike.macfadden.7/" target="_blank">Facebook</a> or <a href="https://x.com/mjmacfadden" target="_blank">Twitter/X</a>.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<footer class="mjg-footer no-print"><div class="wrap">
+  <div>&copy; <span id="year"></span> Michael James Guitars &middot; Play, Build &amp; Shop Cigar Box Guitars</div>
+  <div class="mjg-footer-links">
+    <a href="songs.html">Songs</a>
+    <a href="looper.html">Looper</a>
+    <a href="fretboard-builder.html">Fretboard Builder</a>
+    <a href="body-builder.html">Body Builder</a>
+    <a href="shop.html">Shop</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div></footer>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chord Chart JS -->
+    <script src="js/chords.js"></script>
+    <script src="tuner.js"></script>
+    <script src="metronome.js"></script>
+    <script src="js/site.js"></script>
+</body>
+</html>

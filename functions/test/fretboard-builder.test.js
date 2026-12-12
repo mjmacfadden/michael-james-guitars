@@ -51,8 +51,8 @@ test('store page controls are the standalone page controls (same markup, whitesp
 });
 
 test('every store page links to the builder in the nav', () => {
-  for (const f of ['index.html', 'about.html', 'faq.html', 'contact.html', 'product.html', 'success.html', 'cancel.html', '404.html']) {
-    assert.match(readFileSync(new URL(f, root), 'utf8'), /<nav id="site-nav"><div class="nav-inner"><a href="fretboard-builder.html">Fretboard Builder<\/a>/, f);
+  for (const f of ['index.html', 'shop.html', 'part.html', 'body-builder.html', 'about.html', 'faq.html', 'contact.html', 'product.html', 'success.html', 'cancel.html', '404.html']) {
+    assert.match(readFileSync(new URL(f, root), 'utf8'), /<nav id="site-nav"[^>]*>[\s\S]*?<a href="fretboard-builder\.html">Fretboard Builder<\/a>/, f);
   }
 });
 
@@ -169,7 +169,12 @@ test('Hosting staging ships the builder but not its tests or docs; /fretboard-bu
     for (const p of ['fretboard-builder/engine/test.js', 'fretboard-builder/engine/index.html', 'fretboard-builder/README.md', 'fretboard-builder/ORDERING.md']) assert.ok(!pub(p), p);
   } finally { rmSync(new URL('public/', root), { recursive: true, force: true }); }
   const f = JSON.parse(readFileSync(new URL('firebase.json', root), 'utf8'));
-  assert.deepEqual(f.hosting.redirects.map((r) => [r.source, r.destination]), [['/fretboard-builder', '/fretboard-builder.html'], ['/fretboard-builder/', '/fretboard-builder.html']]);
+  const redir = Object.fromEntries(f.hosting.redirects.map((r) => [r.source, r.destination]));
+  assert.equal(redir['/fretboard-builder'], '/fretboard-builder.html');
+  assert.equal(redir['/fretboard-builder/'], '/fretboard-builder.html');
+  assert.equal(redir['/body-builder'], '/body-builder.html');
+  assert.equal(redir['/songs'], '/songs.html');
+  assert.equal(redir['/parts'], '/shop.html#parts');
 });
 
 const b64url = (o) => Buffer.from(JSON.stringify(o)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');

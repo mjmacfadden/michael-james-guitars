@@ -1,0 +1,31 @@
+{
+  "name": "CBG Lessons Tuner",
+  "short_name": "CBG Tuner",
+  "description": "3-string and 4-string Cigar Box Guitar microphone tuner with Open G, D, E, A, C, F, and Chicago tunings.",
+  "start_url": "./tuner.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b141a",
+  "theme_color": "#0b141a",
+  "icons": [
+    {
+      "src": "img/tuner-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/tuner-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/tuner-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
