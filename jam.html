@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TEPP3727T"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9TEPP3727T');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c1116">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta property="og:image" content="img/cbglessons.png">
+    <meta property="og:description" content="Jam along to cigar box guitar backing tracks with interactive chord tablature timelines.">
+    <title>Jam Session — Michael James Guitars</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <!-- Theme init (prevents flash) -->
+    <script src="js/theme.js"></script>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/play.css">
+    <link rel="stylesheet" href="css/cart-drawer.css">
+</head>
+<body>
+<div id="mjgNavMount" data-active="jam.html" data-sub-label="CBG Backing Tracks &amp; Interactive Tablature" data-share-id="jamShareButton" data-share-title="Share current backing track" data-play-page="true"></div>
+<script src="js/nav.js"></script>
+
+    <div class="container my-4">
+        <div class="songs-layout">
+            <div class="video-column">
+                <!-- Video Player (sticky with opaque top mask) -->
+                <div class="video-sticky-shell no-print">
+                    <div class="embed-responsive embed-responsive-16by9 d-flex align-items-center justify-content-center" id="jamVideoContainer">
+                        <div id="jamYtMount" class="jam-yt-mount"></div>
+                    </div>
+                </div>
+
+                <!-- Track Info Card -->
+                <div id="jamTrackInfo" class="song-info-card no-print"></div>
+
+                <!-- Interactive CBG Tablature Timeline -->
+                <div id="jamTabContainer"></div>
+            </div>
+
+            <div class="list-column no-print">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <h2 class="h6 fw-bold mb-0 text-uppercase" style="font-family: 'Oswald', sans-serif; letter-spacing: 0.05em;">
+                        <i class="bi bi-music-note-list me-1" style="color: var(--cbg-accent);"></i>Backing Track Library
+                    </h2>
+                    <span class="small text-muted fw-medium" id="jamCountBadge">Loading...</span>
+                </div>
+
+                <!-- Search + Random -->
+                <div class="input-group mb-2">
+                    <span class="input-group-text search-icon-addon"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control" id="jamSearchInput" placeholder="Search title, key, style...">
+                    <button class="btn btn-outline-secondary" type="button" id="jamShuffleBtn" title="Pick a random backing track">
+                        <i class="bi bi-shuffle"></i>
+                    </button>
+                </div>
+
+                <!-- Key Filter Pills -->
+                <div class="mb-3 d-flex flex-wrap gap-1" id="jamKeyFilterBar"></div>
+
+                <!-- Backing Track List -->
+                <ul class="list-group song-list-group" id="jamTrackList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="exampleModalLabel">About CBG Jam Session</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>The backing tracks featured here are <span>NOT ENDORSED</span> by the creators. Instead, this library curates great jam tracks paired with interactive 3- and 4-string Cigar Box Guitar chord timelines.</p>
+                    <p>Questions or backing track suggestions? Reach out to Mike Macfadden on <a href="https://www.facebook.com/mike.macfadden.7/" target="_blank">Facebook</a> or <a href="https://x.com/mjmacfadden" target="_blank">Twitter/X</a>.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<footer class="mjg-footer no-print"><div class="wrap">
+  <div>&copy; <span id="year"></span> Michael James Guitars &middot; Play, Build &amp; Shop Cigar Box Guitars</div>
+  <div class="mjg-footer-links">
+    <a href="songs.html">Songs</a>
+    <a href="courses.html">Courses</a>
+    <a href="chords.html">Chords</a>
+    <a href="jam.html">Jam Session</a>
+    <a href="looper.html">Looper</a>
+    <a href="fretboard-builder.html">Fretboard Builder</a>
+    <a href="body-builder.html">Body Builder</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div></footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Jam Track Data & Scripts -->
+    <script src="js/jamData.js"></script>
+    <script src="js/jam.js"></script>
+    <script src="tuner.js"></script>
+    <script src="metronome.js"></script>
+    <script src="js/site.js"></script>
+</body>
+</html>

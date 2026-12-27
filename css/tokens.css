@@ -1,0 +1,101 @@
+/* =================================================
+   MICHAEL JAMES GUITARS — DESIGN TOKENS
+   Modern Teal (#30BDB7) & Deep Slate Palette
+   Adopted from CBGLessons with Light & Dark Mode
+   ================================================= */
+:root {
+  --cbg-bg: #f3f7f8;
+  --cbg-surface: #ffffff;
+  --cbg-surface-alt: #eaf1f3;
+  --cbg-surface-hover: #e8f7f6;
+  --cbg-ink: #0f172a;
+  --cbg-muted: #556677;
+  --cbg-border: #d8e4e8;
+  --cbg-accent: #30BDB7;
+  --cbg-accent-deep: #1e9699;
+  --cbg-accent-hover: #24a39e;
+  --cbg-accent-gradient: linear-gradient(135deg, #30BDB7 0%, #1d8f9e 100%);
+  --cbg-accent-gradient-hover: linear-gradient(135deg, #28aba5 0%, #177c8a 100%);
+  --cbg-accent-soft: rgba(48, 189, 183, 0.14);
+  --cbg-accent-ink: #072227;
+  --cbg-playing-bg: rgba(48, 189, 183, 0.12);
+  --cbg-playing-border: #30BDB7;
+  --cbg-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  --cbg-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+
+  /* Navbar (always deep slate-teal for strong brand presence) */
+  --nav-bg: linear-gradient(135deg, #0f2027 0%, #18323e 55%, #1d424b 100%);
+  --nav-border: rgba(48, 189, 183, 0.25);
+
+  /* Semantic aliases for storefront & builder pages */
+  --ink: var(--cbg-ink);
+  --wood: var(--cbg-accent-deep);
+  --accent: var(--cbg-accent);
+  --accent-dark: var(--cbg-accent-deep);
+  --paper: var(--cbg-bg);
+  --panel: var(--cbg-surface);
+  --card: var(--cbg-surface);
+  --line: var(--cbg-border);
+  --muted: var(--cbg-muted);
+
+  /* Chord diagram tokens */
+  --diagram-ink: #0f172a;
+  --diagram-string: #334155;
+  --diagram-fret: #94a3b8;
+  --diagram-muted: #556677;
+  --diagram-dot-text: #ffffff;
+  --chord-head-bg: #1e293b;
+  --chord-note-bg: #dff2f2;
+  --chord-note-ink: #0f172a;
+  --chord-note-sub: #3b6369;
+  --chord-cell-even: #f8fbfc;
+  --chord-diatonic-bg: rgba(48, 189, 183, 0.16);
+  --chord-diatonic-ring: #30BDB7;
+
+  /* Amazon badge accent */
+  --amz-bg: rgba(245, 158, 11, 0.14);
+  --amz-ink: #92400e;
+  --amz-border: rgba(245, 158, 11, 0.35);
+}
+
+[data-theme="dark"] {
+  --cbg-bg: #0c1116;
+  --cbg-surface: #141b23;
+  --cbg-surface-alt: #1b242f;
+  --cbg-surface-hover: #1d2b34;
+  --cbg-ink: #edf4f6;
+  --cbg-muted: #8ea3b0;
+  --cbg-border: #24313e;
+  --cbg-accent: #30BDB7;
+  --cbg-accent-deep: #22989e;
+  --cbg-accent-hover: #3fd0ca;
+  --cbg-accent-gradient: linear-gradient(135deg, #30BDB7 0%, #1f8e9e 100%);
+  --cbg-accent-gradient-hover: linear-gradient(135deg, #3fd0ca 0%, #26a0b0 100%);
+  --cbg-accent-soft: rgba(48, 189, 183, 0.16);
+  --cbg-accent-ink: #061b1f;
+  --cbg-playing-bg: rgba(48, 189, 183, 0.14);
+  --cbg-playing-border: #30BDB7;
+  --cbg-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  --cbg-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+
+  --nav-bg: linear-gradient(135deg, #090e13 0%, #0f1b24 55%, #132830 100%);
+  --nav-border: rgba(48, 189, 183, 0.22);
+
+  /* Chord diagram tokens (dark) */
+  --diagram-ink: #edf4f6;
+  --diagram-string: #9fb4c0;
+  --diagram-fret: #465868;
+  --diagram-muted: #8ea3b0;
+  --diagram-dot-text: #0c1116;
+  --chord-head-bg: #1a2430;
+  --chord-note-bg: #17272e;
+  --chord-note-ink: #edf4f6;
+  --chord-note-sub: #7fd6d2;
+  --chord-cell-even: #171f28;
+  --chord-diatonic-bg: rgba(48, 189, 183, 0.18);
+  --chord-diatonic-ring: #30BDB7;
+
+  --amz-bg: rgba(245, 158, 11, 0.16);
+  --amz-ink: #fbbf24;
+  --amz-border: rgba(245, 158, 11, 0.35);
+}

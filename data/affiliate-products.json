@@ -1,0 +1,25 @@
+{
+  "associateTag": "mmacfadden07c",
+  "disclosure": "As an Amazon Associate, Michael James Guitars earns from qualifying purchases. Prices and availability are accurate as of the time you click through to Amazon.",
+  "products": [
+    {
+      "id": "southbound-4-string-gdgb",
+      "name": "Southbound Tupelo Tenor 4-String CBG Set (GDGB)",
+      "asin": "B08LP285XD",
+      "amazonUrl": "https://www.amazon.com/dp/B08LP285XD",
+      "category": "Strings",
+      "tags": ["4-string", "23-inch", "electric", "GDGB"],
+      "image": "assets/img/parts/guitar_strings.jpg",
+      "shortDescription": "Tupelo Tenor GDGB string set dialed in for 23\" scale 4-string electric cigar box guitars.",
+      "description": "Nickel-wound electric cigar box guitar strings gauged specifically for 4-string open G (GDGB) tuning on a 23-inch scale length. Great tension balance without needing to buy and split a 6-string pack.",
+      "builderNotes": "A go-to set when wiring up 4-string electric or piezo-equipped builds around a 23\" scale. Pairs nicely with our handmade piezo bridge pickup and a 4-string fretboard from the Fretboard Builder.",
+      "specs": {
+        "Strings": "4-String",
+        "Tuning": "Open G (G-D-G-B)",
+        "Recommended Scale": "23\" (works well on 22.5\"–24\" builds)",
+        "Type": "Electric / Nickel-wound",
+        "Fulfillment": "Amazon"
+      }
+    }
+  ]
+}

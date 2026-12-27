@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bridge &amp; Saddle Builder | Michael James Guitars</title>
+<meta name="description" content="Design a 3D-printable cigar box guitar floating bridge &amp; saddle. Customize height, toggle the center support (3-foot or 2-foot), preview in 3D, and download the print-ready STL.">
+<meta property="og:title" content="Bridge &amp; Saddle Builder | Michael James Guitars">
+<meta property="og:description" content="Design a custom 3D-printable cigar box guitar bridge &amp; saddle in your browser and download the STL.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="fretboard-builder/builder.css">
+</head>
+<body class="fb-page">
+<div id="mjgNavMount" data-active="bridge-builder.html" data-sub-label="3D-Printable CBG Bridge &amp; Saddle Builder"></div>
+<script src="js/nav.js"></script>
+
+<main class="wrap">
+<section class="fb-intro">
+  <h1>Bridge &amp; Saddle Builder</h1>
+  <p>Design a custom 3D-printable floating bridge for your cigar box guitar. Dial in the exact <strong>bridge height</strong> to set your string action, and choose between the classic <strong>3-foot design with center support</strong> or a clean <strong>2-foot arch</strong> with open clearance underneath.</p>
+  <p class="fb-sub">Free to use. Everything runs in your browser: spin the 3D preview, then download the print-ready STL.</p>
+  <div class="builder-switcher" role="navigation" aria-label="Builder tools">
+    <a href="fretboard-builder.html">Fretboard Builder</a>
+    <a href="body-builder.html">Body Builder</a>
+    <a href="bridge-builder.html" class="active">Bridge Builder</a>
+  </div>
+</section>
+
+<div class="fb-builder" id="bridge-builder">
+  <section class="fb-panel controls" aria-label="Bridge options">
+    <h2>Your bridge</h2>
+
+    <label>
+      Units
+      <select id="unit-mode">
+        <option value="in" selected>Imperial (inches)</option>
+        <option value="mm">Metric (mm)</option>
+      </select>
+    </label>
+
+    <label>
+      Bridge height <span id="height-value" class="value">0.54″ (13.7 mm)</span>
+      <input type="range" id="bridge-height-range" min="0.25" max="1.00" step="0.01" value="0.54">
+      <span class="row" style="margin-top:6px">
+        <input type="number" id="bridge-height" value="0.54" min="0.25" max="1.00" step="0.01">
+        <span class="unit" data-unit-label>in</span>
+      </span>
+    </label>
+
+    <label>
+      Support style
+      <select id="center-support">
+        <option value="3foot" selected>With center support (3-foot, classic CBG)</option>
+        <option value="2foot">No center support (2-foot open arch)</option>
+        <option value="solid">Fully solid (no arch)</option>
+      </select>
+    </label>
+
+    <label>
+      String starter slots <span class="hint">(optional V-notches on the top crest)</span>
+      <select id="string-slots">
+        <option value="none" selected>None — smooth saddle crest (file to taste)</option>
+        <option value="3">3-String starter slots</option>
+        <option value="4">4-String starter slots</option>
+      </select>
+    </label>
+
+    <label id="spread-row" hidden>
+      Outer string spread <span class="hint">(center-to-center of outer strings)</span>
+      <span class="row">
+        <input type="number" id="string-spread" value="1.18" min="0.70" max="1.75" step="0.02">
+        <span class="unit" data-unit-label>in</span>
+      </span>
+    </label>
+
+    <details>
+      <summary>Advanced dimensions</summary>
+      <label>
+        Overall length (bottom)
+        <span class="row">
+          <input type="number" id="bridge-length" value="2.56" min="1.75" max="3.55" step="0.05">
+          <span class="unit" data-unit-label>in</span>
+        </span>
+      </label>
+      <label>
+        Base width (bottom thickness)
+        <span class="row">
+          <input type="number" id="base-width" value="0.28" min="0.20" max="0.55" step="0.02">
+          <span class="unit" data-unit-label>in</span>
+        </span>
+      </label>
+      <label>
+        Top crest width <span class="hint">(0.03″ / 0.8 mm prints 2 crisp walls)</span>
+        <span class="row">
+          <input type="number" id="crest-width" value="0.031" min="0.008" max="0.100" step="0.005">
+          <span class="unit" data-unit-label>in</span>
+        </span>
+      </label>
+      <label>
+        Top corner rounding <span class="hint">(softens the top corners for palm comfort; 0 = sharp)</span>
+        <span class="row">
+          <input type="number" id="corner-radius" value="0.10" min="0" max="0.20" step="0.01">
+          <span class="unit" data-unit-label>in</span>
+        </span>
+      </label>
+    </details>
+
+    <div id="downloads">
+      <button type="button" class="btn" id="download-stl" style="width:100%">
+        <i class="bi bi-download" aria-hidden="true"></i> Download STL
+      </button>
+    </div>
+    <p class="filename" id="filename"></p>
+
+    <div class="fb-actions">
+      <button type="button" class="btn btn-outline" id="bridge-share"><i class="bi bi-link-45deg" aria-hidden="true"></i> Copy link to this design</button>
+      <button type="button" class="btn btn-outline" id="bridge-reset"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset to V2.0 defaults</button>
+      <p class="fb-status" id="bridge-share-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="fb-panel output" aria-label="Preview and measurements">
+    <div id="preview-wrap">
+      <div id="preview"></div>
+      <p id="preview-fallback" hidden>
+        The 3D preview isn't available in this browser.
+        STL generation still works — hit Download.
+      </p>
+    </div>
+    <p class="fb-hint">Drag to spin · right-drag or shift-drag to pan · scroll to zoom · double-click to reset</p>
+
+    <div class="readouts">
+      <div><span class="k">Overall size</span><span class="v" id="size-out">—</span></div>
+      <div><span class="k">Support style</span><span class="v" id="support-out">—</span></div>
+      <div><span class="k">Top crest length</span><span class="v" id="crest-out">—</span></div>
+      <div><span class="k">Top beam thickness</span><span class="v" id="beam-out">—</span></div>
+    </div>
+  </section>
+</div>
+
+<section class="fb-notes">
+  <h2>Printing notes</h2>
+  <ul>
+    <li><strong>Orientation:</strong> Print <strong>flat on the bottom feet</strong> (Z-up) for clean arches, or <strong>on its angled side</strong> if you want extra strength along the top beam.</li>
+    <li><strong>Supports:</strong> The 3-foot circular arches and 2-foot gentle arch are designed to print cleanly with <strong>no supports</strong> on most printers (0.16–0.20 mm layers).</li>
+    <li><strong>Strength:</strong> Use <strong>3–4 walls</strong> and <strong>40–60% infill</strong> (or 100% solid for maximum sustain and vibration transfer into the cigar box lid).</li>
+    <li><strong>Material:</strong> PLA is stiff and transfers acoustic tone well; PETG or ASA handles warm cars and heavier string tension without creeping.</li>
+    <li><strong>Tip:</strong> Start slightly taller than you think you need—you can always sand the flat bottom feet on 120-grit sandpaper on a flat surface to dial in perfect action.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="mjg-footer"><div class="wrap">
+  <div>&copy; <span id="year"></span> Michael James Guitars &middot; Play, Build &amp; Shop Cigar Box Guitars</div>
+  <div class="mjg-footer-links">
+    <a href="songs.html">Songs</a>
+    <a href="jam.html">Jam Session</a>
+    <a href="looper.html">Looper</a>
+    <a href="fretboard-builder.html">Fretboard Builder</a>
+    <a href="body-builder.html">Body Builder</a>
+    <a href="bridge-builder.html">Bridge Builder</a>
+    <a href="shop.html">Shop</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div></footer>
+
+<div class="cart-drawer" id="cart-drawer" hidden></div>
+<script src="js/site.js"></script>
+<script src="fretboard-builder/engine/vendor/earcut.min.js"></script>
+<script src="fretboard-builder/engine/stl.js"></script>
+<script src="fretboard-builder/engine/preview.js"></script>
+<script src="js/bridge-geometry.js"></script>
+<script src="js/bridge-app.js"></script>
+</body>
+</html>

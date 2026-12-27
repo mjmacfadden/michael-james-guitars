@@ -1,18 +1,120 @@
 // Shared site logic. Products come from data/products.json (single source of truth).
+// Amazon affiliate parts come from data/affiliate-products.json.
+const AMAZON_ASSOCIATE_TAG = 'mmacfadden07c';
+
 const MJG = {
   async load(){ const r = await fetch('data/products.json'); return r.json(); },
+  async loadParts(){ const r = await fetch('data/affiliate-products.json'); return r.json(); },
   money(p,c){ return p==null ? 'Price TBD' : new Intl.NumberFormat('en-US',{style:'currency',currency:c||'USD',minimumFractionDigits:0}).format(p)+' + shipping'; },
   esc(s){ return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); },
   buy(p,data){
     if(!p.inStock) return '<span class="btn disabled">Sold out</span>';
     if(p.stripeLink && /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(p.stripeLink))
       return `<a class="btn" href="${MJG.esc(p.stripeLink)}">Buy now</a>`;
-    const m = `mailto:${data.contactEmail}?subject=${encodeURIComponent('Order inquiry: '+p.name)}`;
-    return `<a class="btn" href="${m}">Coming soon – email to order</a>`;
+    return `<a class="btn" href="product.html?id=${encodeURIComponent(p.id)}">View &amp; Order</a>`;
   },
   pic(base,alt,size,attrs){ const b=MJG.esc(base),s=size||'-800'; return `<picture><source type="image/webp" srcset="${b}-800.webp 800w, ${b}.webp 1600w" sizes="${attrs&&attrs.includes('main')?'(max-width:720px) 100vw, 540px':'(max-width:600px) 100vw, 340px'}"><img src="${b}${s}.jpg" srcset="${b}-800.jpg 800w, ${b}.jpg 1600w" alt="${MJG.esc(alt||'')}" width="1200" height="1600" ${attrs||'loading="lazy"'}></picture>`; },
-  card(p,data){ return `<div class="card"><a href="product.html?id=${encodeURIComponent(p.id)}">${MJG.pic(p.images[0],(p.imageAlts||[])[0]||p.name)}</a><div class="body"><h3><a href="product.html?id=${encodeURIComponent(p.id)}">${MJG.esc(p.name)}</a></h3><p>${MJG.esc(p.shortDescription)}</p><div class="price">${MJG.money(p.price,data.currency)}</div>${MJG.buy(p,data)}</div></div>`; }
+  card(p,data){ return `<div class="card"><a href="product.html?id=${encodeURIComponent(p.id)}">${MJG.pic(p.images[0],(p.imageAlts||[])[0]||p.name)}</a><div class="body"><span class="badge-pill badge-mjg"><i class="bi bi-hammer" aria-hidden="true"></i>Handmade by MJG</span><h3><a href="product.html?id=${encodeURIComponent(p.id)}">${MJG.esc(p.name)}</a></h3><p>${MJG.esc(p.shortDescription)}</p><div class="price">${MJG.money(p.price,data.currency)}</div><div class="card-actions">${MJG.buy(p,data)}</div></div></div>`; }
 };
+
+const AmazonCart = {
+  key: 'mjg-amazon-cart',
+  read(){ try{return JSON.parse(localStorage.getItem(this.key)||'[]');}catch(e){return [];} },
+  write(items){ localStorage.setItem(this.key, JSON.stringify(items)); Cart.render(); },
+  add(item){
+    const items=this.read();
+    const asin=String(item.asin||'').trim();
+    if(!asin) return;
+    const i=items.findIndex(x=>String(x.asin).trim()===asin);
+    const qty=Math.max(1, Math.min(20, +item.qty||1));
+    if(i>=0) items[i].qty = Math.min(20, items[i].qty + qty);
+    else items.push({ id: item.id||asin, asin, name: item.name, image: item.image||'', url: item.url||'', qty });
+    this.write(items);
+    Cart.open();
+  },
+  setQty(idx,qty){
+    const items=this.read();
+    if(!items[idx]) return;
+    items[idx].qty=Math.max(1, Math.min(20, +qty||1));
+    this.write(items);
+  },
+  remove(idx){ const items=this.read(); items.splice(idx,1); this.write(items); },
+  count(){ return this.read().reduce((n,x)=>n+(+x.qty||0),0); },
+  checkoutUrl(tag){
+    const items=this.read();
+    if(!items.length) return '';
+    const params=items.map((it,i)=>`ASIN.${i+1}=${encodeURIComponent(String(it.asin).trim())}&Quantity.${i+1}=${Math.max(1,parseInt(it.qty,10)||1)}`).join('&');
+    return `https://www.amazon.com/gp/aws/cart/add.html?${params}&AssociateTag=${encodeURIComponent(tag||AMAZON_ASSOCIATE_TAG)}`;
+  },
+  async checkout(tag){
+    let resolvedTag = tag || AMAZON_ASSOCIATE_TAG;
+    if (!tag) {
+      try { const d = await MJG.loadParts(); if (d && d.associateTag) resolvedTag = d.associateTag; } catch(e) {}
+    }
+    const url=this.checkoutUrl(resolvedTag);
+    if(url) window.open(url, '_blank', 'noopener,noreferrer');
+  }
+};
+
+function ensureUnifiedCartDrawer(){
+  let drawer=document.getElementById('cart-drawer');
+  if(!drawer){
+    drawer=document.createElement('div');
+    drawer.className='cart-drawer';
+    drawer.id='cart-drawer';
+    drawer.hidden=true;
+    document.body.appendChild(drawer);
+  }
+  if(!drawer.dataset.unified){
+    drawer.dataset.unified='1';
+    drawer.innerHTML=`
+      <div class="cart-backdrop" data-cart-close></div>
+      <aside class="cart-panel" role="dialog" aria-label="Shopping cart">
+        <div class="cart-panel-head">
+          <h2>Your Cart</h2>
+          <button type="button" class="cart-close-btn" data-cart-close aria-label="Close cart"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+        <div class="cart-scroll">
+          <p class="cart-empty" id="cart-empty-all" hidden>Your cart is empty. Browse the <a href="shop.html">Michael James Guitars Shop</a>.</p>
+
+          <section class="cart-group" id="cart-group-mjg" hidden>
+            <div class="cart-group-header">
+              <div>
+                <h3 class="cart-group-title">Michael James Guitars</h3>
+                <div class="cart-group-sub">Handmade &middot; Ships directly from my shop</div>
+              </div>
+              <span class="badge-pill badge-mjg">Direct</span>
+            </div>
+            <div class="cart-items" id="cart-items"></div>
+            <div class="cart-total"><span>Subtotal</span><span id="cart-subtotal">$0</span></div>
+            <div class="cart-actions">
+              <button type="button" class="btn" id="cart-checkout">Checkout</button>
+              <p class="cart-note">Shipping is calculated at checkout via Stripe.</p>
+            </div>
+          </section>
+
+          <section class="cart-group" id="cart-group-amazon" hidden>
+            <div class="cart-group-header">
+              <div>
+                <h3 class="cart-group-title">Amazon Parts</h3>
+                <div class="cart-group-sub">Fulfilled &amp; shipped by Amazon</div>
+              </div>
+              <span class="badge-pill badge-amazon">Amazon</span>
+            </div>
+            <div class="cart-items" id="amazon-cart-items"></div>
+            <div class="cart-actions">
+              <button type="button" class="btn btn-amazon" id="amazon-cart-checkout">Send to Amazon Cart <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></button>
+              <p class="cart-note">Opens Amazon with all selected parts in your Amazon cart. As an Amazon Associate I earn from qualifying purchases.</p>
+            </div>
+          </section>
+        </div>
+      </aside>`;
+    drawer.querySelectorAll('[data-cart-close]').forEach(b=>b.onclick=()=>Cart.close());
+    const amzBtn=drawer.querySelector('#amazon-cart-checkout');
+    if(amzBtn) amzBtn.onclick=()=>AmazonCart.checkout();
+  }
+  return drawer;
+}
 
 const Cart = {
   key:'mjg-cart',
@@ -34,10 +136,11 @@ const Cart = {
   },
   remove(idx){ const items=this.read(); items.splice(idx,1); this.write(items); },
   count(){ return this.read().reduce((n,x)=>n+x.qty,0); },
+  totalCount(){ return this.count() + AmazonCart.count(); },
   subtotal(){ return this.read().reduce((n,x)=>n+x.price*x.qty,0); },
   open(){
-    const d=document.getElementById('cart-drawer');
-    if(!d)return;
+    const d=ensureUnifiedCartDrawer();
+    this.render();
     d.hidden=false;
     requestAnimationFrame(()=>d.classList.add('is-open'));
   },
@@ -45,36 +148,77 @@ const Cart = {
     const d=document.getElementById('cart-drawer');
     if(!d)return;
     d.classList.remove('is-open');
-    setTimeout(()=>{d.hidden=true;},280);
+    setTimeout(()=>{d.hidden=true;},260);
   },
   render(){
-    const n=this.count();
-    document.querySelectorAll('.cart-count').forEach(el=>{el.dataset.n=String(n); el.textContent=n?String(n):'';});
+    const totalN=this.totalCount();
+    document.querySelectorAll('.cart-count').forEach(el=>{el.dataset.n=String(totalN); el.textContent=totalN?String(totalN):'';});
+    ensureUnifiedCartDrawer();
+
+    const mjgItems=this.read();
+    const amzItems=AmazonCart.read();
+    const emptyAll=document.getElementById('cart-empty-all');
+    const mjgGroup=document.getElementById('cart-group-mjg');
+    const amzGroup=document.getElementById('cart-group-amazon');
+
+    if(emptyAll) emptyAll.hidden = (mjgItems.length + amzItems.length) > 0;
+
+    // Group 1: Michael James Guitars (Direct / Stripe)
     const box=document.getElementById('cart-items');
     const sub=document.getElementById('cart-subtotal');
     const checkout=document.getElementById('cart-checkout');
-    if(!box)return;
-    const items=this.read();
-    if(checkout){ checkout.disabled=!items.length; checkout.classList.toggle('disabled', !items.length); }
-    if(!items.length){
-      box.innerHTML='<p class="cart-empty">Your cart is empty.</p>';
-      if(sub) sub.textContent='$0';
-      return;
+    if(mjgGroup) mjgGroup.hidden = !mjgItems.length;
+    if(checkout){ checkout.disabled=!mjgItems.length; checkout.classList.toggle('disabled', !mjgItems.length); }
+    if(box){
+      if(!mjgItems.length){
+        box.innerHTML='';
+        if(sub) sub.textContent='$0';
+      } else {
+        box.innerHTML=mjgItems.map((it,idx)=>`
+          <div class="cart-item">
+            <img src="${MJG.esc(it.image)}" alt="">
+            <div>
+              <h3>${MJG.esc(it.name)}</h3>
+              <div class="meta">$${it.price} each</div>
+              <div class="meta">
+                <label>Qty <input type="number" min="1" max="20" value="${it.qty}" data-qty="${idx}"></label>
+                <button type="button" class="cart-remove" data-remove="${idx}">Remove</button>
+              </div>
+            </div>
+            <div><strong>$${it.price*it.qty}</strong></div>
+          </div>`).join('');
+        if(sub) sub.textContent='$'+this.subtotal();
+        box.querySelectorAll('[data-qty]').forEach(inp=>inp.onchange=()=>this.setQty(+inp.dataset.qty, inp.value));
+        box.querySelectorAll('[data-remove]').forEach(btn=>btn.onclick=()=>this.remove(+btn.dataset.remove));
+      }
     }
-    box.innerHTML=items.map((it,idx)=>`
-      <div class="cart-item">
-        <img src="${MJG.esc(it.image)}" alt="">
-        <div>
-          <h3>${MJG.esc(it.name)}</h3>
-          <div class="meta">$${it.price} each</div>
-          <label class="meta">Qty <input type="number" min="1" max="20" value="${it.qty}" data-qty="${idx}"></label>
-          <button type="button" class="cart-remove" data-remove="${idx}">Remove</button>
-        </div>
-        <div><strong>$${it.price*it.qty}</strong></div>
-      </div>`).join('');
-    if(sub) sub.textContent='$'+this.subtotal();
-    box.querySelectorAll('[data-qty]').forEach(inp=>inp.onchange=()=>this.setQty(+inp.dataset.qty, inp.value));
-    box.querySelectorAll('[data-remove]').forEach(btn=>btn.onclick=()=>this.remove(+btn.dataset.remove));
+
+    // Group 2: Amazon Parts (Shopazon multi-ASIN)
+    const amzBox=document.getElementById('amazon-cart-items');
+    const amzBtn=document.getElementById('amazon-cart-checkout');
+    if(amzGroup) amzGroup.hidden = !amzItems.length;
+    if(amzBox){
+      if(!amzItems.length){
+        amzBox.innerHTML='';
+      } else {
+        const amzCount=AmazonCart.count();
+        if(amzBtn) amzBtn.innerHTML=`Send ${amzCount} ${amzCount===1?'Item':'Items'} to Amazon Cart <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>`;
+        amzBox.innerHTML=amzItems.map((it,idx)=>`
+          <div class="cart-item">
+            <img src="${MJG.esc(it.image||'assets/img/og-image.jpg')}" alt="">
+            <div>
+              <h3><a href="part.html?id=${encodeURIComponent(it.id)}">${MJG.esc(it.name)}</a></h3>
+              <div class="meta">
+                <label>Qty <input type="number" min="1" max="20" value="${it.qty}" data-amz-qty="${idx}"></label>
+                <button type="button" class="cart-remove" data-amz-remove="${idx}">Remove</button>
+              </div>
+            </div>
+            <div><span class="badge-pill badge-amazon">x${it.qty}</span></div>
+          </div>`).join('');
+        amzBox.querySelectorAll('[data-amz-qty]').forEach(inp=>inp.onchange=()=>AmazonCart.setQty(+inp.dataset.amzQty, inp.value));
+        amzBox.querySelectorAll('[data-amz-remove]').forEach(btn=>btn.onclick=()=>AmazonCart.remove(+btn.dataset.amzRemove));
+      }
+    }
   },
   checkout(data){
     const items=this.read();
@@ -150,9 +294,9 @@ function wireBuyQtyStepper(formEl){
 
 document.addEventListener('DOMContentLoaded', async ()=>{
   const y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
+  ensureUnifiedCartDrawer();
   Cart.render();
   document.querySelectorAll('.cart-btn').forEach(b=>b.onclick=()=>Cart.open());
-  document.querySelectorAll('[data-cart-close]').forEach(b=>b.onclick=()=>Cart.close());
 
   const grid=document.getElementById('product-grid'), detail=document.getElementById('product-detail');
   const mails=document.querySelectorAll('[data-mailto]');
@@ -163,7 +307,7 @@ document.addEventListener('DOMContentLoaded', async ()=>{
     if(grid){ const lim=+grid.dataset.limit||999; grid.innerHTML=data.products.slice(0,lim).map(p=>MJG.card(p,data)).join(''); }
     if(detail){
       const id=new URLSearchParams(location.search).get('id'); const p=data.products.find(x=>x.id===id);
-      if(!p){ detail.innerHTML='<p>Product not found. <a href="index.html">Back to home</a></p>'; return; }
+      if(!p){ detail.innerHTML='<p>Product not found. <a href="shop.html">Back to shop</a></p>'; return; }
       document.title=p.name+' | Michael James Guitars';
       const specs=Object.entries(p.specs||{}).map(([k,v])=>`<tr><td><strong>${MJG.esc(k)}</strong></td><td>${MJG.esc(v)}</td></tr>`).join('');
       const alts=p.imageAlts||[];
@@ -182,7 +326,7 @@ document.addEventListener('DOMContentLoaded', async ()=>{
         </div>
         <button type="submit" class="btn">Add to cart</button>
       </form>` : '<span class="btn disabled">Sold out</span>';
-      detail.innerHTML=`<div class="product"><div><div id="main-img">${show(media[0],true)}</div><div class="thumbs">${thumbs}</div></div><div><h1>${MJG.esc(p.name)}</h1><p class="price">${MJG.money(p.price,data.currency)}</p><p>${MJG.esc(p.description)}</p>${form}<p><small>Choose a quantity, then add to cart. One ungrooved saddle fits 3- or 4-string guitars.</small></p><h2>Specs</h2><table>${specs}</table><h2>Install notes</h2><p>${MJG.esc(p.installNotes)}</p></div></div>`;
+      detail.innerHTML=`<div class="product"><div><div id="main-img">${show(media[0],true)}</div><div class="thumbs">${thumbs}</div></div><div><span class="badge-pill badge-mjg"><i class="bi bi-hammer" aria-hidden="true"></i>Handmade by Michael James Guitars</span><h1>${MJG.esc(p.name)}</h1><p class="price">${MJG.money(p.price,data.currency)}</p><p>${MJG.esc(p.description)}</p>${form}<p><small>Choose a quantity, then add to cart. One ungrooved saddle fits 3- or 4-string guitars.</small></p><h2>Specs</h2><table>${specs}</table><h2>Install notes</h2><p>${MJG.esc(p.installNotes)}</p></div></div>`;
       detail.querySelectorAll('.thumbs button').forEach(t=>t.onclick=()=>{const n=+t.dataset.n;document.getElementById('main-img').innerHTML=show(media[n]);});
       const formEl=document.getElementById('buy-form');
       if(formEl){
