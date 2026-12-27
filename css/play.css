@@ -294,7 +294,7 @@ body {
 
 .video-sticky-shell {
     position: sticky;
-    top: 0;
+    top: var(--mjg-header-h, 59px);
     z-index: 1020;
     background-color: var(--cbg-bg);
     padding-top: 0.75rem;
@@ -1599,6 +1599,378 @@ html.tuner-standalone-html {
     max-width: 240px;
 }
 
+/* =================================================
+   JAM SESSION & INTERACTIVE TABLATURE TIMELINE
+   ================================================= */
+.jam-yt-mount {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#jamVideoContainer {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background: #0b141a;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#jamVideoContainer iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.jam-key-pill {
+    background: var(--cbg-accent-gradient);
+    color: var(--cbg-accent-ink);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.32em 0.65em;
+}
+
+.jam-track-item.active .jam-key-pill {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.jam-timeline-body {
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.jam-timeline-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+}
+
+.jam-staff-key {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    flex-shrink: 0;
+    padding-right: 4px;
+    user-select: none;
+}
+
+.jam-staff-key-spacer {
+    height: 30px;
+}
+
+.jam-staff-key-strings {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 6px 0;
+}
+
+.jam-staff-key-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cbg-accent-deep);
+    text-align: right;
+    line-height: 22px;
+}
+
+[data-theme="dark"] .jam-staff-key-label {
+    color: var(--cbg-accent);
+}
+
+.jam-staff-key-beats {
+    height: 24px;
+}
+
+.jam-timeline-bars {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--cbg-border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--cbg-surface);
+}
+
+.jam-bar-cell {
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid var(--cbg-border);
+    cursor: pointer;
+    transition: background-color 0.14s ease, box-shadow 0.14s ease;
+    position: relative;
+}
+
+.jam-bar-cell:last-child {
+    border-right: none;
+}
+
+.jam-bar-cell:hover {
+    background-color: var(--cbg-surface-hover);
+}
+
+.jam-bar-cell.strummed {
+    background-color: var(--cbg-accent-soft);
+}
+
+.jam-bar-cell.is-playing {
+    background-color: var(--cbg-accent-soft);
+    box-shadow: inset 0 0 0 2px var(--cbg-accent);
+}
+
+.jam-bar-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0.35rem 0.55rem 0.2rem;
+    height: 30px;
+    border-bottom: 1px dashed var(--cbg-border);
+}
+
+.jam-bar-num {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--cbg-muted);
+}
+
+.jam-bar-chord {
+    font-family: "Oswald", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--cbg-accent-deep);
+    line-height: 1;
+}
+
+[data-theme="dark"] .jam-bar-chord {
+    color: var(--cbg-accent);
+}
+
+.jam-bar-staff {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 6px 0;
+}
+
+.jam-tab-string-row {
+    position: relative;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.jam-string-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 0;
+    border-top: 1.5px solid var(--cbg-border);
+    z-index: 1;
+}
+
+.jam-bar-cell.is-playing .jam-string-line {
+    border-top-color: var(--cbg-accent);
+    opacity: 0.55;
+}
+
+.jam-fret-slots {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 6px;
+}
+
+.jam-fret-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--cbg-surface);
+    color: var(--cbg-ink);
+    border: 1px solid var(--cbg-border);
+}
+
+.jam-bar-cell.is-playing .jam-fret-num {
+    background: var(--cbg-accent);
+    color: var(--cbg-accent-ink);
+    border-color: var(--cbg-accent-deep);
+}
+
+.jam-bar-beats {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: 24px;
+    padding: 0 6px;
+    border-top: 1px solid var(--cbg-border);
+    background: var(--cbg-surface-alt);
+}
+
+.jam-beat-dot {
+    font-size: 0.65rem;
+    font-weight: 700;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cbg-muted);
+    transition: background-color 0.08s ease, color 0.08s ease, transform 0.08s ease;
+}
+
+.jam-beat-dot.is-active {
+    background: var(--cbg-accent);
+    color: var(--cbg-accent-ink);
+    transform: scale(1.15);
+}
+
+.jam-scales-strip {
+    padding: 0.85rem 1.1rem 1rem;
+    border-top: 1px solid var(--cbg-border);
+    background: var(--cbg-surface);
+}
+
+.jam-scale-quick-pill {
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.jam-scale-quick-pill:hover {
+    border-color: var(--cbg-accent);
+    background-color: var(--cbg-surface-hover);
+}
+
+.jam-scales-pane {
+    padding: 1rem 1.1rem 1.1rem;
+}
+
+.jam-target-controls {
+    padding: 0.5rem 0.7rem;
+    border-radius: 8px;
+    background: var(--cbg-surface-alt);
+    border: 1px solid var(--cbg-border);
+}
+
+.jam-target-readout {
+    padding: 0.45rem 0.7rem;
+    border-radius: 8px;
+    background: var(--cbg-surface-alt);
+    border-left: 3px solid var(--cbg-accent);
+    color: var(--cbg-ink);
+}
+
+.jam-live-badge {
+    background: #16a34a;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.jam-target-root-text {
+    color: #d97706;
+}
+
+[data-theme="dark"] .jam-target-root-text {
+    color: #fbbf24;
+}
+
+.jam-target-tone-text {
+    color: var(--cbg-accent-deep);
+}
+
+[data-theme="dark"] .jam-target-tone-text {
+    color: var(--cbg-accent);
+}
+
+/* Live Chord-Tone Targeting on the Solo Scales Fretboard */
+#jamScaleFretboard .fb-note-dot.is-target-root {
+    background: #f59e0b !important;
+    color: #111827 !important;
+    border: 2.5px solid #fef3c7 !important;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45), 0 0 14px rgba(245, 158, 11, 0.7);
+    transform: scale(1.16);
+    opacity: 1;
+    z-index: 4;
+}
+
+#jamScaleFretboard .fb-note-dot.is-target-tone {
+    background: #30BDB7 !important;
+    color: #062126 !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 0 0 2.5px rgba(48, 189, 183, 0.45);
+    transform: scale(1.06);
+    opacity: 1;
+    z-index: 3;
+}
+
+#jamScaleFretboard .fb-note-dot.is-passing {
+    opacity: 0.42;
+    transform: scale(0.92);
+}
+
+#jamScaleFretboard .fb-note-dot.is-passing:hover {
+    opacity: 0.95;
+    transform: scale(1.12);
+}
+
+.jam-legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    vertical-align: -1px;
+    margin-right: 4px;
+}
+
+.jam-legend-dot.target-root {
+    background: #f59e0b;
+    border: 1.5px solid #b45309;
+}
+
+.jam-legend-dot.target-tone {
+    background: #30BDB7;
+    border: 1.5px solid #0f5e69;
+}
+
+.jam-legend-dot.passing {
+    background: #64748b;
+    opacity: 0.48;
+}
+
+@media (max-width: 768px) {
+    .jam-timeline-bars {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .jam-bar-cell:nth-child(2n) {
+        border-right: none;
+    }
+    .jam-bar-cell:nth-child(-n+2) {
+        border-bottom: 1px solid var(--cbg-border);
+    }
+    .jam-staff-key {
+        display: none;
+    }
+}
+
 .tab-title-print,
 .tab-print-only {
     display: none;
@@ -2013,5 +2385,66 @@ html.tuner-standalone-html {
     .tab-chord-pill.highlighted {
         background: #e6f6f5 !important;
         color: #0f5e69 !important;
+    }
+
+    /* Ink-friendly Jam Session Tablature Timeline print */
+    .jam-key-pill {
+        background: #f1f5f9 !important;
+        color: #000000 !important;
+        border: 1pt solid #334155 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .jam-timeline-body {
+        padding: 0.75rem 0 !important;
+    }
+
+    .jam-timeline-row {
+        break-inside: avoid;
+    }
+
+    .jam-timeline-bars {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        border: 1.5pt solid #334155 !important;
+        border-radius: 0 !important;
+        background: #ffffff !important;
+    }
+
+    .jam-bar-cell {
+        border-right: 1pt solid #64748b !important;
+        border-bottom: none !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+    }
+
+    .jam-bar-cell:last-child {
+        border-right: none !important;
+    }
+
+    .jam-bar-header {
+        border-bottom: 1pt solid #cbd5e1 !important;
+    }
+
+    .jam-bar-chord,
+    .jam-staff-key-label {
+        color: #000000 !important;
+    }
+
+    .jam-string-line {
+        border-top: 1pt solid #475569 !important;
+    }
+
+    .jam-fret-num {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1pt solid #334155 !important;
+    }
+
+    .jam-scales-strip {
+        padding: 0.65rem 0 0 0 !important;
+        border-top: 1pt solid #cbd5e1 !important;
+        background: #ffffff !important;
+        break-inside: avoid;
     }
 }

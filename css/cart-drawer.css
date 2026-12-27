@@ -16,28 +16,29 @@
   border-bottom-color: rgba(48, 189, 183, 0.22);
 }
 .mjg-header .wrap {
-  max-width: 1140px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 10px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px 16px;
+  flex-wrap: nowrap;
+  gap: 12px;
   position: relative;
 }
 .mjg-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   text-decoration: none !important;
   color: #ffffff !important;
   font-family: "Oswald", sans-serif;
   font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: 0.06em;
+  font-size: 1.18rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
+  flex-shrink: 0;
   line-height: 1.2;
 }
 .mjg-brand span {
@@ -64,16 +65,16 @@
 .mjg-nav .nav-inner {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
+  flex-wrap: nowrap;
+  gap: 2px;
 }
 .mjg-nav a {
-  padding: 6px 11px;
+  padding: 6px 9px;
   border-radius: 999px;
   text-decoration: none !important;
   color: rgba(237, 244, 246, 0.86);
   font-weight: 500;
-  font-size: 0.875rem;
+  font-size: 0.84rem;
   line-height: 1.4;
   transition: background-color 0.15s ease, color 0.15s ease;
   white-space: nowrap;
@@ -92,12 +93,14 @@
   width: 1px;
   height: 18px;
   background: rgba(255, 255, 255, 0.16);
-  margin: 0 4px;
+  margin: 0 3px;
+  flex-shrink: 0;
 }
 .mjg-header .header-controls {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 .mjg-header .nav-icon-btn,
 .mjg-header .cart-btn,
@@ -146,10 +149,10 @@
 .mjg-header .cart-btn .cart-count:empty,
 .mjg-header .cart-btn .cart-count[data-n="0"] { display: none; }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .mjg-header .nav-toggle { display: inline-flex; }
   .mjg-nav-divider { display: none; }
-  .mjg-header .wrap { gap: 8px; }
+  .mjg-header .wrap { flex-wrap: wrap; gap: 8px; }
   .mjg-brand { margin-right: auto; font-size: 1.1rem; }
   .mjg-nav {
     order: 10;
@@ -231,10 +234,15 @@
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
-.play-tool-btn:hover {
+.play-tool-btn:hover,
+.play-tool-btn.is-active {
   border-color: var(--cbg-accent);
   background: var(--cbg-surface-hover);
   color: var(--cbg-ink);
+}
+.play-tool-btn.is-active {
+  background: var(--cbg-accent-soft);
+  font-weight: 600;
 }
 
 /* Uniform Footer */

@@ -15,26 +15,8 @@
 <link rel="stylesheet" href="css/looper.css">
 </head>
 <body>
-<header class="mjg-header"><div class="wrap">
-  <a class="mjg-brand" href="index.html"><span class="brand-mark"><i class="bi bi-music-note-beamed" aria-hidden="true"></i></span>MICHAEL JAMES <span>GUITARS</span></a>
-  <nav id="site-nav" class="mjg-nav"><div class="nav-inner">
-    <a href="songs.html">Songs</a>
-    <a href="courses.html">Courses</a>
-    <a href="chords.html">Chords</a>
-    <a href="looper.html" aria-current="page">Looper</a>
-    <span class="mjg-nav-divider" aria-hidden="true"></span>
-    <a href="fretboard-builder.html">Fretboard Builder</a>
-    <a href="body-builder.html">Body Builder</a>
-    <span class="mjg-nav-divider" aria-hidden="true"></span>
-    <a href="shop.html">Shop</a>
-    <a href="about.html">About</a>
-  </div></nav>
-  <div class="header-controls">
-    <button type="button" class="nav-icon-btn" data-theme-toggle aria-label="Toggle dark mode"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i></button>
-    <button type="button" class="cart-btn" aria-label="Open cart" aria-controls="cart-drawer"><i class="bi bi-cart3" aria-hidden="true"></i><span class="cart-count" data-n="0"></span></button>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i class="bi bi-list" aria-hidden="true"></i></button>
-  </div>
-</div></header>
+<div id="mjgNavMount" data-active="looper.html" data-sub-label="CBG Looper &amp; Video Studio"></div>
+<script src="js/nav.js"></script>
 
 <main class="wrap">
   <div class="page-header">
@@ -73,11 +55,20 @@
           <div class="metro-toggles">
             <label class="looper-check">
               <input type="checkbox" id="audibleClickCheck" checked>
-              <span>Audible metronome click</span>
+              <span>Click on count-in</span>
+            </label>
+            <label class="looper-check">
+              <input type="checkbox" id="playbackClickCheck">
+              <span>Click while rec &amp; play</span>
             </label>
             <label class="looper-check">
               <input type="checkbox" id="recordClickCheck">
               <span>Bake click into recording</span>
+            </label>
+            <label class="looper-check" style="margin-left:auto;gap:6px" title="Compensates for speaker-to-mic round-trip delay so recorded loops &amp; overdubs land right on Beat 1">
+              <span>Mic sync:</span>
+              <input type="number" id="latencyMsInput" min="0" max="250" step="5" value="95" style="width:58px;padding:2px 6px;border-radius:6px;border:1px solid var(--cbg-border);background:var(--cbg-surface);color:var(--cbg-ink);font-size:0.8rem">
+              <span>ms</span>
             </label>
           </div>
         </div>

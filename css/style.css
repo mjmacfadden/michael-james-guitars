@@ -62,11 +62,12 @@ body > header {
 
 .mjg-header .wrap,
 body > header .wrap {
+  max-width: 1180px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px 16px;
+  flex-wrap: nowrap;
+  gap: 12px;
   padding-top: 10px;
   padding-bottom: 10px;
   position: relative;
@@ -76,15 +77,16 @@ body > header .wrap {
 body > header .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   text-decoration: none !important;
   color: #ffffff !important;
   font-family: "Oswald", sans-serif;
   font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: 0.06em;
+  font-size: 1.18rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .mjg-brand span,
 body > header .logo span {
@@ -120,19 +122,19 @@ body > header nav {
 body > header nav .nav-inner {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
+  flex-wrap: nowrap;
+  gap: 2px;
 }
 
 .mjg-nav a,
 body > header nav a {
   margin-left: 0;
-  padding: 6px 11px;
+  padding: 6px 9px;
   border-radius: 999px;
   text-decoration: none !important;
   color: rgba(237, 244, 246, 0.86);
   font-weight: 500;
-  font-size: 0.875rem;
+  font-size: 0.84rem;
   transition: background-color 0.15s ease, color 0.15s ease;
   white-space: nowrap;
 }
@@ -156,7 +158,8 @@ body > header nav a[aria-current="page"] {
   width: 1px;
   height: 18px;
   background: rgba(255, 255, 255, 0.16);
-  margin: 0 4px;
+  margin: 0 3px;
+  flex-shrink: 0;
 }
 
 .header-controls,
@@ -164,6 +167,7 @@ body > header nav a[aria-current="page"] {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .nav-icon-btn,
@@ -217,11 +221,12 @@ body > header nav a[aria-current="page"] {
   display: none;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .nav-toggle { display: inline-flex; }
   .mjg-nav-divider { display: none; }
   .mjg-header .wrap,
   body > header .wrap {
+    flex-wrap: wrap;
     gap: 8px;
   }
   .mjg-brand,
@@ -1174,6 +1179,63 @@ td { border-bottom: 1px solid var(--cbg-border); padding: 8px 6px; font-size: 0.
   text-align: center;
   padding: 32px 12px;
   margin: 0;
+}
+
+/* =================================================
+   PLAY TOOLS SUB-NAV (UNIFIED ACROSS ALL PAGES)
+   ================================================= */
+.play-tools-bar {
+  background: var(--cbg-surface);
+  border-bottom: 1px solid var(--cbg-border);
+  padding: 8px 0;
+}
+.play-tools-bar .wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.play-tools-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cbg-muted);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.play-tools-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.play-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--cbg-border);
+  background: var(--cbg-surface-alt);
+  color: var(--cbg-ink);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.play-tool-btn:hover,
+.play-tool-btn.is-active {
+  border-color: var(--cbg-accent);
+  background: var(--cbg-surface-hover);
+  color: var(--cbg-ink);
+}
+.play-tool-btn.is-active {
+  background: var(--cbg-accent-soft);
+  font-weight: 600;
 }
 
 /* =================================================

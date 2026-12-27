@@ -18,7 +18,32 @@
   const barMarkers = $('barMarkers');
   const beatLeds = [...document.querySelectorAll('#beatLeds .beat-led')];
   const audibleClickCheck = $('audibleClickCheck');
+  const playbackClickCheck = $('playbackClickCheck');
   const recordClickCheck = $('recordClickCheck');
+  const latencyMsInput = $('latencyMsInput');
+
+  // Restore saved mic latency compensation (default 95ms for browser speaker/mic round-trip)
+  if (latencyMsInput) {
+    try {
+      const savedLat = localStorage.getItem('mjgLooperLatencyMs');
+      if (savedLat !== null && !isNaN(Number(savedLat))) {
+        latencyMsInput.value = String(Math.max(0, Math.min(250, parseInt(savedLat, 10))));
+      }
+      latencyMsInput.addEventListener('change', () => {
+        const clamped = Math.max(0, Math.min(250, parseInt(latencyMsInput.value, 10) || 0));
+        latencyMsInput.value = String(clamped);
+        localStorage.setItem('mjgLooperLatencyMs', String(clamped));
+      });
+    } catch {}
+  }
+
+  function getMicLatencySec() {
+    if (latencyMsInput) {
+      const ms = parseInt(latencyMsInput.value, 10);
+      if (!isNaN(ms)) return Math.max(0, Math.min(0.25, ms / 1000));
+    }
+    return 0.095;
+  }
 
   const recordBtn = $('recordBtn');
   const recordBtnLabel = $('recordBtnLabel');
@@ -62,6 +87,8 @@
 
   let layers = []; // { id, name, buffer, gain, muted, gainNode, sourceNode }
   let loopDurationSec = 0;
+  let loopBpm = 95;
+  let loopBars = 4;
   let isPlaying = false;
   let playStartTime = 0;
 
@@ -69,10 +96,20 @@
   let recordedChunks = [];
   let recordedSamples = 0;
   let targetSamples = 0;
-  let countInTimer = null;
-  let lastClickBeat = -1;
+  let captureTrimSamples = 0;
+  let firstChunkTime = 0;
   let activeBeatCount = 4; // bars in current timed mode (0 for free)
   let recordStartTime = 0;
+
+  // Sample-accurate Web Audio click & count-in scheduler
+  let clickSchedulerTimer = null;
+  let nextScheduledBeatTime = 0;
+  let nextScheduledBeatIndex = 0;
+  let countInEndTime = 0;
+  let countInTotalBeats = 0;
+  let countInOriginTime = 0;
+  let pendingCountInCallback = null;
+  let scheduledClickNodes = [];
 
   // Visual / Webcam / Export state
   let visualMode = 'waveform'; // 'waveform' | 'webcam'
@@ -114,7 +151,7 @@
       micAnalyser.fftSize = 256;
       micSource.connect(micAnalyser);
 
-      scriptNode = audioCtx.createScriptProcessor(4096, 1, 1);
+      scriptNode = audioCtx.createScriptProcessor(1024, 1, 1);
       // Keep node alive without routing live mic to speakers (prevents feedback)
       const silentGain = audioCtx.createGain();
       silentGain.gain.value = 0;
@@ -125,31 +162,113 @@
       scriptNode.onaudioprocess = (e) => {
         if (state !== 'recording' && state !== 'overdubbing') return;
         const input = e.inputBuffer.getChannelData(0);
+        const now = audioCtx.currentTime;
+        const chunkDur = input.length / audioCtx.sampleRate;
+        const chunkStart = now - chunkDur;
+
+        // Wait until the hardware audio clock reaches recordStartTime
+        if (now < recordStartTime) return;
+
+        if (recordedChunks.length === 0) {
+          firstChunkTime = chunkStart;
+          // Trim samples before recordStartTime + round-trip speaker-to-mic latency
+          const latencySec = getMicLatencySec();
+          const idealStart = recordStartTime + latencySec;
+          captureTrimSamples = Math.max(0, Math.round((idealStart - firstChunkTime) * audioCtx.sampleRate));
+        }
+
         const copy = new Float32Array(input.length);
         copy.set(input);
         recordedChunks.push(copy);
         recordedSamples += copy.length;
 
-        if (targetSamples > 0 && recordedSamples >= targetSamples) {
+        if (targetSamples > 0 && (recordedSamples - captureTrimSamples) >= targetSamples) {
           finishCapture();
         }
       };
     }
   }
 
-  function playClick(accent) {
+  function playClickAt(when, accent) {
     if (!audioCtx) return;
-    const now = audioCtx.currentTime;
+    const t = Math.max(audioCtx.currentTime, when);
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.type = 'triangle';
-    osc.frequency.setValueAtTime(accent ? 1200 : 820, now);
-    gain.gain.setValueAtTime(accent ? 0.28 : 0.16, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+    osc.frequency.setValueAtTime(accent ? 1200 : 820, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(accent ? 0.28 : 0.16, t + 0.002);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + 0.06);
+    osc.start(t);
+    osc.stop(t + 0.06);
+    scheduledClickNodes.push(osc);
+    osc.onended = () => {
+      const idx = scheduledClickNodes.indexOf(osc);
+      if (idx >= 0) scheduledClickNodes.splice(idx, 1);
+    };
+  }
+
+  function stopClickScheduler() {
+    if (clickSchedulerTimer) {
+      clearInterval(clickSchedulerTimer);
+      clickSchedulerTimer = null;
+    }
+    scheduledClickNodes.forEach((osc) => {
+      try { osc.stop(); } catch (e) {}
+    });
+    scheduledClickNodes = [];
+  }
+
+  // Schedules hardware-accurate clicks phase-locked to originTime & bpm
+  function startClickScheduler(originTime, bpm, startBeatIndex = 0) {
+    stopClickScheduler();
+    if (!audioCtx) return;
+    const beatSec = 60 / bpm;
+    nextScheduledBeatIndex = startBeatIndex;
+    nextScheduledBeatTime = originTime + startBeatIndex * beatSec;
+
+    // Fast-forward if originTime is already slightly in the past
+    while (nextScheduledBeatTime < audioCtx.currentTime - 0.01) {
+      nextScheduledBeatIndex++;
+      nextScheduledBeatTime = originTime + nextScheduledBeatIndex * beatSec;
+    }
+
+    const scheduleAheadSec = 0.12;
+    const tickSchedule = () => {
+      if (!audioCtx) return;
+      const shouldPlayClick = (beatTime) => {
+        if (state === 'exporting') return false;
+        const recPlayClick = Boolean(playbackClickCheck && playbackClickCheck.checked);
+        if (state === 'countin') {
+          // Only click on count-in beats strictly before Bar 1 starts (so Beat 1 doesn't bleed into recording)
+          if (beatTime < countInEndTime - 0.005) {
+            return audibleClickCheck.checked;
+          }
+          return recPlayClick;
+        }
+        if (state === 'recording' || state === 'overdubbing') {
+          return recPlayClick;
+        }
+        if (state === 'idle' && isPlaying) {
+          return recPlayClick && !recordClickCheck.checked;
+        }
+        return false;
+      };
+
+      while (nextScheduledBeatTime < audioCtx.currentTime + scheduleAheadSec) {
+        if (shouldPlayClick(nextScheduledBeatTime)) {
+          const isAccent = (nextScheduledBeatIndex % 4) === 0;
+          playClickAt(nextScheduledBeatTime, isAccent);
+        }
+        nextScheduledBeatIndex++;
+        nextScheduledBeatTime = originTime + nextScheduledBeatIndex * beatSec;
+      }
+    };
+
+    tickSchedule();
+    clickSchedulerTimer = setInterval(tickSchedule, 25);
   }
 
   function renderBarMarkers() {
@@ -200,27 +319,31 @@
     }
   }
 
-  function buildSeamlessBuffer(chunks, exactLen, bakeClick) {
-    const total = chunks.reduce((s, c) => s + c.length, 0);
-    const len = exactLen > 0 ? exactLen : Math.max(audioCtx.sampleRate * 0.5, total);
-    const merged = new Float32Array(len);
-    let offset = 0;
+  function buildSeamlessBuffer(chunks, exactLen, bakeClick, trimSamples = 0, bpmForClick = 95) {
+    const totalRaw = chunks.reduce((s, c) => s + c.length, 0);
+    const flat = new Float32Array(totalRaw);
+    let pos = 0;
     for (const c of chunks) {
-      if (offset >= len) break;
-      const take = Math.min(c.length, len - offset);
-      merged.set(c.subarray(0, take), offset);
-      offset += take;
+      flat.set(c, pos);
+      pos += c.length;
     }
-    // 8 ms crossfade at loop seam to eliminate clicks
-    const fade = Math.min(Math.floor(audioCtx.sampleRate * 0.008), Math.floor(len / 8));
+    const startTrim = Math.min(Math.max(0, trimSamples), Math.max(0, totalRaw - 1));
+    const available = totalRaw - startTrim;
+    const len = exactLen > 0 ? exactLen : Math.max(Math.round(audioCtx.sampleRate * 0.5), available);
+    const merged = new Float32Array(len);
+    const take = Math.min(available, len);
+    if (take > 0) {
+      merged.set(flat.subarray(startTrim, startTrim + take), 0);
+    }
+    // 6 ms crossfade at loop seam to eliminate clicks
+    const fade = Math.min(Math.floor(audioCtx.sampleRate * 0.006), Math.floor(len / 8));
     for (let i = 0; i < fade; i++) {
       const t = i / fade;
       merged[i] *= t;
       merged[len - 1 - i] *= t;
     }
     if (bakeClick) {
-      const bpm = Math.max(50, Math.min(200, parseInt(bpmInput.value, 10) || 95));
-      stampClickTrack(merged, audioCtx.sampleRate, bpm);
+      stampClickTrack(merged, audioCtx.sampleRate, bpmForClick);
     }
     const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
     buf.getChannelData(0).set(merged);
@@ -243,14 +366,17 @@
       }
     });
     isPlaying = false;
+    if (state === 'idle') stopClickScheduler();
     updateUI();
   }
 
-  function startPlayback() {
+  function startPlayback(scheduledStartTime = null) {
     if (!layers.length || !audioCtx) return;
     stopPlayback();
-    const now = audioCtx.currentTime + 0.03;
-    playStartTime = now;
+    const startAt = (typeof scheduledStartTime === 'number' && scheduledStartTime > audioCtx.currentTime + 0.005)
+      ? scheduledStartTime
+      : (audioCtx.currentTime + 0.03);
+    playStartTime = startAt;
     layers.forEach((l) => {
       const src = audioCtx.createBufferSource();
       src.buffer = l.buffer;
@@ -259,38 +385,32 @@
       g.gain.value = l.muted ? 0 : l.gain;
       src.connect(g);
       g.connect(masterGain);
-      src.start(now);
+      src.start(startAt);
       l.sourceNode = src;
       l.gainNode = g;
     });
     isPlaying = true;
+    startClickScheduler(startAt, loopBpm, 0);
     updateUI();
   }
 
-  function runCountIn(beats, onDone) {
-    if (!beats || beats <= 0) { onDone(); return; }
+  function runCountIn(beats, bpm, onDone, anchorOriginTime = null) {
+    if (!beats || beats <= 0) {
+      const tStart = (typeof anchorOriginTime === 'number') ? anchorOriginTime : (audioCtx.currentTime + 0.03);
+      startClickScheduler(tStart, bpm, 0);
+      onDone(tStart);
+      return;
+    }
     state = 'countin';
-    updateUI();
-    const bpm = Math.max(50, Math.min(200, parseInt(bpmInput.value, 10) || 95));
-    const beatMs = (60 / bpm) * 1000;
-    let remaining = beats;
+    const beatSec = 60 / bpm;
+    countInOriginTime = (typeof anchorOriginTime === 'number') ? anchorOriginTime : (audioCtx.currentTime + 0.04);
+    countInTotalBeats = beats;
+    countInEndTime = countInOriginTime + beats * beatSec;
+    pendingCountInCallback = onDone;
     countInOverlay.hidden = false;
-
-    const tick = () => {
-      if (state !== 'countin') { countInOverlay.hidden = true; return; }
-      if (remaining <= 0) {
-        countInOverlay.hidden = true;
-        onDone();
-        return;
-      }
-      countInOverlay.textContent = String(remaining);
-      const beatIdx = (beats - remaining) % 4;
-      flashBeatLed(beatIdx);
-      if (audibleClickCheck.checked) playClick(beatIdx === 0);
-      remaining--;
-      countInTimer = setTimeout(tick, beatMs);
-    };
-    tick();
+    countInOverlay.textContent = String(beats);
+    startClickScheduler(countInOriginTime, bpm, 0);
+    updateUI();
   }
 
   async function beginRecordBase() {
@@ -304,20 +424,24 @@
     const mode = loopModeSelect.value;
     const bpm = Math.max(50, Math.min(200, parseInt(bpmInput.value, 10) || 95));
     const beats = parseInt(countInSelect.value, 10) || 0;
+    loopBpm = bpm;
 
     if (mode === 'free') {
+      loopBars = 0;
       targetSamples = 0;
     } else {
       const bars = parseInt(mode, 10) || 4;
+      loopBars = bars;
       const sec = (60 / bpm) * 4 * bars;
       targetSamples = Math.round(sec * audioCtx.sampleRate);
     }
 
-    runCountIn(beats, () => {
+    runCountIn(beats, bpm, (exactStartTime) => {
       recordedChunks = [];
       recordedSamples = 0;
-      lastClickBeat = -1;
-      recordStartTime = audioCtx.currentTime;
+      captureTrimSamples = 0;
+      firstChunkTime = 0;
+      recordStartTime = exactStartTime;
       state = 'recording';
       updateUI();
     });
@@ -332,13 +456,44 @@
       return;
     }
     targetSamples = layers[0].buffer.length;
+    const bpm = loopBpm || Math.max(50, Math.min(200, parseInt(bpmInput.value, 10) || 95));
+    const beatSec = 60 / bpm;
+
+    if (isPlaying && loopDurationSec > 0) {
+      // Phase-lock overdub to the NEXT Bar 1 Beat 1 of the currently playing loop!
+      const elapsed = Math.max(0, audioCtx.currentTime - playStartTime);
+      const nextLoopIdx = Math.floor(elapsed / loopDurationSec) + 1;
+      const nextBar1Time = playStartTime + nextLoopIdx * loopDurationSec;
+      const timeUntilBar1 = nextBar1Time - audioCtx.currentTime;
+      const beatsUntilBar1 = Math.max(1, Math.round(timeUntilBar1 / beatSec));
+
+      state = 'countin';
+      countInTotalBeats = beatsUntilBar1;
+      countInEndTime = nextBar1Time;
+      countInOriginTime = nextBar1Time - beatsUntilBar1 * beatSec;
+      pendingCountInCallback = (exactStartTime) => {
+        recordedChunks = [];
+        recordedSamples = 0;
+        captureTrimSamples = 0;
+        firstChunkTime = 0;
+        recordStartTime = exactStartTime;
+        state = 'overdubbing';
+        updateUI();
+      };
+      countInOverlay.hidden = false;
+      countInOverlay.textContent = String(beatsUntilBar1);
+      updateUI();
+      return;
+    }
+
     const beats = parseInt(countInSelect.value, 10) || 0;
-    runCountIn(beats, () => {
-      if (!isPlaying) startPlayback();
+    runCountIn(beats, bpm, (exactStartTime) => {
+      startPlayback(exactStartTime);
       recordedChunks = [];
       recordedSamples = 0;
-      lastClickBeat = -1;
-      recordStartTime = audioCtx.currentTime;
+      captureTrimSamples = 0;
+      firstChunkTime = 0;
+      recordStartTime = exactStartTime;
       state = 'overdubbing';
       updateUI();
     });
@@ -351,9 +506,10 @@
 
     const exactLen = wasOverdub ? layers[0].buffer.length : targetSamples;
     const bakeClick = !wasOverdub && recordClickCheck.checked;
-    const buffer = buildSeamlessBuffer(recordedChunks, exactLen, bakeClick);
+    const buffer = buildSeamlessBuffer(recordedChunks, exactLen, bakeClick, captureTrimSamples, loopBpm);
     recordedChunks = [];
     recordedSamples = 0;
+    captureTrimSamples = 0;
 
     if (!wasOverdub) {
       layers = [];
@@ -370,13 +526,64 @@
     });
 
     renderLayers();
-    startPlayback();
+    // Phase-lock seamless loop playback right onto the exact end of the recorded bars!
+    const exactLoopEnd = recordStartTime + buffer.duration;
+    const now = audioCtx.currentTime;
+    if (exactLoopEnd > now + 0.005) {
+      startPlayback(exactLoopEnd);
+    } else if (wasOverdub && isPlaying && loopDurationSec > 0) {
+      // Keep existing phase aligned: jump seamlessly into the current loop phase
+      const offsetInLoop = (now + 0.02 - playStartTime) % loopDurationSec;
+      const alignedOrigin = (now + 0.02) - offsetInLoop;
+      stopPlayback();
+      playStartTime = alignedOrigin;
+      layers.forEach((l) => {
+        const src = audioCtx.createBufferSource();
+        src.buffer = l.buffer;
+        src.loop = true;
+        const g = audioCtx.createGain();
+        g.gain.value = l.muted ? 0 : l.gain;
+        src.connect(g);
+        g.connect(masterGain);
+        src.start(now + 0.02, offsetInLoop);
+        l.sourceNode = src;
+        l.gainNode = g;
+      });
+      isPlaying = true;
+      startClickScheduler(alignedOrigin, loopBpm, 0);
+      updateUI();
+    } else {
+      // Seamless start aligned to the beat grid (start slightly offset into loop if capture ran past exactLoopEnd)
+      const overshoot = Math.max(0, (now + 0.015) - exactLoopEnd);
+      if (overshoot > 0 && overshoot < buffer.duration * 0.25) {
+        stopPlayback();
+        playStartTime = exactLoopEnd;
+        layers.forEach((l) => {
+          const src = audioCtx.createBufferSource();
+          src.buffer = l.buffer;
+          src.loop = true;
+          const g = audioCtx.createGain();
+          g.gain.value = l.muted ? 0 : l.gain;
+          src.connect(g);
+          g.connect(masterGain);
+          src.start(now + 0.015, overshoot);
+          l.sourceNode = src;
+          l.gainNode = g;
+        });
+        isPlaying = true;
+        startClickScheduler(exactLoopEnd, loopBpm, 0);
+        updateUI();
+      } else {
+        startPlayback();
+      }
+    }
   }
 
   function cancelCountIn() {
-    clearTimeout(countInTimer);
+    pendingCountInCallback = null;
     countInOverlay.hidden = true;
     state = 'idle';
+    if (!isPlaying) stopClickScheduler();
     updateUI();
   }
 
@@ -695,16 +902,38 @@
       micMeterFill.style.width = `${Math.min(100, Math.round(peak * 160))}%`;
     }
 
-    // Update bar progress indicator & visual/audible metronome
-    const bpm = Math.max(50, Math.min(200, parseInt(bpmInput.value, 10) || 95));
-    const beatSec = 60 / bpm;
+    // Update bar progress indicator & visual metronome LEDs (audio clicks are hardware-scheduled!)
+    const activeBpm = (isPlaying || state === 'recording' || state === 'overdubbing' || state === 'countin')
+      ? (loopBpm || Math.max(50, Math.min(200, parseInt(bpmInput.value, 10) || 95)))
+      : Math.max(50, Math.min(200, parseInt(bpmInput.value, 10) || 95));
+    const beatSec = 60 / activeBpm;
     let progress = getLoopProgress();
 
-    if (state === 'recording' || state === 'overdubbing') {
+    if (state === 'countin' && audioCtx) {
+      const now = audioCtx.currentTime;
+      if (now >= countInEndTime - 0.005) {
+        const cb = pendingCountInCallback;
+        pendingCountInCallback = null;
+        countInOverlay.hidden = true;
+        if (cb) cb(countInEndTime);
+      } else {
+        const elapsedCount = Math.max(0, now - countInOriginTime);
+        const beatIdx = Math.floor(elapsedCount / beatSec);
+        const remaining = Math.max(1, countInTotalBeats - beatIdx);
+        countInOverlay.textContent = String(remaining);
+        flashBeatLed(beatIdx % 4);
+      }
+      if (isPlaying && loopDurationSec > 0) {
+        barProgressFill.classList.remove('is-recording');
+        barProgressFill.style.width = `${(progress * 100).toFixed(2)}%`;
+      }
+    } else if (state === 'recording' || state === 'overdubbing') {
       barProgressFill.classList.add('is-recording');
       const elapsed = audioCtx ? Math.max(0, audioCtx.currentTime - recordStartTime) : 0;
-      if (targetSamples > 0) {
-        progress = Math.min(1, recordedSamples / targetSamples);
+      const recBars = loopBars || activeBeatCount;
+      if (targetSamples > 0 && recBars > 0) {
+        const totalDur = beatSec * 4 * recBars;
+        progress = Math.min(1, elapsed / totalDur);
         barProgressFill.style.width = `${(progress * 100).toFixed(2)}%`;
       } else {
         const barFrac = (elapsed % (beatSec * 4)) / (beatSec * 4);
@@ -713,35 +942,26 @@
       const totalBeat = Math.floor(elapsed / beatSec);
       const beatInBar = totalBeat % 4;
       const barNum = Math.floor(totalBeat / 4) + 1;
-      if (totalBeat !== lastClickBeat) {
-        lastClickBeat = totalBeat;
-        flashBeatLed(beatInBar);
-        if (audibleClickCheck.checked) playClick(beatInBar === 0);
-      }
-      barBeatReadout.textContent = activeBeatCount
-        ? `${state === 'overdubbing' ? 'Overdub' : 'Rec'} · Bar ${Math.min(barNum, activeBeatCount)} of ${activeBeatCount} · Beat ${beatInBar + 1}`
+      flashBeatLed(beatInBar);
+      barBeatReadout.textContent = recBars
+        ? `${state === 'overdubbing' ? 'Overdub' : 'Rec'} · Bar ${Math.min(barNum, recBars)} of ${recBars} · Beat ${beatInBar + 1}`
         : `${state === 'overdubbing' ? 'Overdub' : 'Rec'} · ${elapsed.toFixed(1)}s · Beat ${beatInBar + 1}`;
     } else if (isPlaying && loopDurationSec > 0 && audioCtx) {
       barProgressFill.classList.remove('is-recording');
       barProgressFill.style.width = `${(progress * 100).toFixed(2)}%`;
-      const elapsedInLoop = (Math.max(0, audioCtx.currentTime - playStartTime)) % loopDurationSec;
+      const rawElapsed = audioCtx.currentTime - playStartTime;
+      const elapsedInLoop = rawElapsed >= 0 ? (rawElapsed % loopDurationSec) : 0;
       const totalBeat = Math.floor(elapsedInLoop / beatSec);
       const beatInBar = totalBeat % 4;
       const barNum = Math.floor(totalBeat / 4) + 1;
-      if (totalBeat !== lastClickBeat) {
-        lastClickBeat = totalBeat;
-        flashBeatLed(beatInBar);
-        if (audibleClickCheck.checked && !recordClickCheck.checked && state !== 'exporting') {
-          playClick(beatInBar === 0);
-        }
-      }
-      barBeatReadout.textContent = activeBeatCount
-        ? `Playing · Bar ${Math.min(barNum, activeBeatCount)} of ${activeBeatCount} · Beat ${beatInBar + 1}`
+      if (rawElapsed >= 0) flashBeatLed(beatInBar);
+      const dispBars = loopBars || activeBeatCount;
+      barBeatReadout.textContent = dispBars
+        ? `Playing · Bar ${Math.min(barNum, dispBars)} of ${dispBars} · Beat ${beatInBar + 1}`
         : `Playing · ${elapsedInLoop.toFixed(1)}s / ${loopDurationSec.toFixed(1)}s`;
     } else if (state !== 'countin') {
       barProgressFill.classList.remove('is-recording');
       barProgressFill.style.width = '0%';
-      lastClickBeat = -1;
       clearBeatLeds();
     }
 

@@ -298,6 +298,13 @@
                 setBpm(60000 / avgMs);
             }
         });
+
+        try {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('open') === 'metronome') {
+                modal.show();
+            }
+        } catch {}
     }
 
     document.addEventListener('DOMContentLoaded', initMetronome);
